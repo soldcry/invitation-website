@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+  <defs>
+    <g id="botanical-leaf">
+      <path d="M0 0C4.2-4.2 10.8-4.2 15 0C10.8 4.2 4.2 4.2 0 0Z"/>
+    </g>
+    <g id="botanical-flower">
+      <circle cx="0" cy="-5.2" r="3.1"/>
+      <circle cx="4.9" cy="-1.6" r="3.1"/>
+      <circle cx="3" cy="4.2" r="3.1"/>
+      <circle cx="-3" cy="4.2" r="3.1"/>
+      <circle cx="-4.9" cy="-1.6" r="3.1"/>
+      <circle cx="0" cy="0" r="1.5"/>
+    </g>
+    <g id="botanical-art" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+      <path d="M40 300C54 258 40 220 58 180C74 144 64 96 46 44" stroke-width="1.6"/>
+      <path d="M52 232C76 226 94 210 102 186"/>
+      <path d="M56 178C34 172 18 154 12 128"/>
+      <path d="M58 128C82 124 100 108 108 84"/>
+      <path d="M50 78C30 74 18 58 12 36"/>
+
+      <path d="M200 300C186 256 202 218 182 178C166 142 176 94 196 42" stroke-width="1.6"/>
+      <path d="M188 232C164 226 146 210 138 186"/>
+      <path d="M182 178C204 172 220 154 226 128"/>
+      <path d="M180 128C156 124 138 108 130 84"/>
+      <path d="M192 78C212 74 224 58 230 36"/>
+
+      <use href="#botanical-leaf" transform="translate(62 219) rotate(-34) scale(1.35)"/>
+      <use href="#botanical-leaf" transform="translate(43 205) rotate(144) scale(1.15)"/>
+      <use href="#botanical-leaf" transform="translate(80 201) rotate(-16) scale(1.05)"/>
+      <use href="#botanical-leaf" transform="translate(52 166) rotate(28) scale(1.3)"/>
+      <use href="#botanical-leaf" transform="translate(30 158) rotate(196) scale(1.1)"/>
+      <use href="#botanical-leaf" transform="translate(84 139) rotate(-38) scale(1.15)"/>
+      <use href="#botanical-leaf" transform="translate(70 120) rotate(28) scale(1.2)"/>
+      <use href="#botanical-leaf" transform="translate(40 94) rotate(194) scale(1.05)"/>
+      <use href="#botanical-leaf" transform="translate(36 58) rotate(150) scale(1.15)"/>
+
+      <use href="#botanical-leaf" transform="translate(178 219) rotate(214) scale(1.35)"/>
+      <use href="#botanical-leaf" transform="translate(197 205) rotate(36) scale(1.15)"/>
+      <use href="#botanical-leaf" transform="translate(160 201) rotate(196) scale(1.05)"/>
+      <use href="#botanical-leaf" transform="translate(188 166) rotate(152) scale(1.3)"/>
+      <use href="#botanical-leaf" transform="translate(210 158) rotate(-16) scale(1.1)"/>
+      <use href="#botanical-leaf" transform="translate(156 139) rotate(218) scale(1.15)"/>
+      <use href="#botanical-leaf" transform="translate(170 120) rotate(152) scale(1.2)"/>
+      <use href="#botanical-leaf" transform="translate(200 94) rotate(-14) scale(1.05)"/>
+      <use href="#botanical-leaf" transform="translate(204 58) rotate(30) scale(1.15)"/>
+
+      <use href="#botanical-flower" transform="translate(102 186) scale(1.2)"/>
+      <use href="#botanical-flower" transform="translate(12 128) scale(1)"/>
+      <use href="#botanical-flower" transform="translate(108 84) scale(.9)"/>
+      <use href="#botanical-flower" transform="translate(138 186) scale(1.2)"/>
+      <use href="#botanical-flower" transform="translate(226 128) scale(1)"/>
+      <use href="#botanical-flower" transform="translate(130 84) scale(.9)"/>
+
+      <circle cx="46" cy="44" r="2.4"/>
+      <circle cx="196" cy="42" r="2.4"/>
+      <circle cx="12" cy="36" r="1.8"/>
+      <circle cx="230" cy="36" r="1.8"/>
+    </g>
+  </defs>
+
+  <use href="#botanical-art" stroke="#7b5b3a" stroke-opacity=".16" transform="translate(1.1 1.4)"/>
+  <use href="#botanical-art" stroke="#fffdf5" stroke-opacity=".72" transform="translate(-1 -1.2)"/>
+</svg>
