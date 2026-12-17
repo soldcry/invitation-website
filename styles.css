@@ -959,17 +959,17 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .hero__word--bride-far,
 .hero__word--groom-far {
-  font-size: clamp(15px, 2.1vw, 20px);
+  font-size: clamp(19px, 2.7vw, 26px);
 }
 
 .hero__word--bride-near,
 .hero__word--groom-near {
-  font-size: clamp(16px, 2.4vw, 23px);
+  font-size: clamp(20px, 3vw, 30px);
 }
 
 .hero__word--bride-main,
 .hero__word--groom-main {
-  font-size: clamp(27px, 4.6vw, 38px);
+  font-size: clamp(34px, 5.9vw, 48px);
 }
 
 .hero__word--bride-far {
@@ -3098,12 +3098,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .hero__word--bride-far,
   .hero__word--groom-far {
-    font-size: 15px;
+    font-size: 18px;
   }
 
   .hero__word--bride-main,
   .hero__word--groom-main {
-    font-size: 28px;
+    font-size: 35px;
   }
 
   .hero__word--bride-main {
