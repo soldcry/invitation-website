@@ -1732,6 +1732,17 @@ html.envelope-open .envelope.is-leaving ~ .page {
   box-shadow: 0 17px 37px rgba(51, 13, 13, 0.28);
 }
 
+.photo-frame[data-color-photo] {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-frame[data-color-photo]:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 5px;
+}
+
 .photo-frame img {
   width: 100%;
   height: auto;
@@ -1806,7 +1817,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
   transition: filter 0.55s var(--ease);
 }
 
-.venue__photo:hover img,
 .venue__photo:focus-visible img,
 .venue__photo.is-color img {
   filter: grayscale(0) contrast(1.02);
@@ -2064,6 +2074,13 @@ html.envelope-open .envelope.is-leaving ~ .page {
   transition: filter 0.6s var(--ease);
 }
 
+.snapshots__photo--sea:focus-visible img,
+.snapshots__photo--sepia:focus-visible img,
+.snapshots__photo--sea.is-color img,
+.snapshots__photo--sepia.is-color img {
+  filter: grayscale(0.05) contrast(1.02);
+}
+
 .snapshots__photo--sea {
   z-index: 2;
   width: 41%;
@@ -2159,6 +2176,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 @media (hover: hover) {
   .venue__photo:hover {
     transform: rotate(0.4deg) translateY(-4px);
+  }
+
+  .venue__photo:hover img {
+    filter: grayscale(0) contrast(1.02);
   }
 
   .snapshots__photo--sea:hover {

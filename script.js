@@ -297,14 +297,16 @@
      ===================================================== */
 
   document.querySelectorAll("[data-color-photo]").forEach((photo) => {
+    const subject = photo.dataset.colorSubject || "фотографию";
+
     function toggleColor() {
       const isColor = photo.classList.toggle("is-color");
       photo.setAttribute("aria-pressed", String(isColor));
       photo.setAttribute(
         "aria-label",
         isColor
-          ? "Показать фотографию площадки «Для вас» чёрно-белой"
-          : "Показать фотографию площадки «Для вас» в цвете"
+          ? `Показать ${subject} чёрно-белой`
+          : `Показать ${subject} в цвете`
       );
     }
 
@@ -421,7 +423,9 @@
     const items = Array.from(timeline.querySelectorAll("[data-timeline-item]"));
 
     let samples = [];
-    let ticking = false;
+    let anchors = [];
+    let frameId = 0;
+    let inView = false;
 
     function buildPathSamples() {
       if (!path) return;
@@ -436,6 +440,19 @@
         const point = path.getPointAtLength((totalLength * i) / count);
         samples.push({ x: point.x, y: point.y });
       }
+    }
+
+    // Положение карточек кэшируем, чтобы не читать геометрию в каждом кадре.
+    function measureItems() {
+      const rect = timeline.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const height = rect.height || 1;
+
+      anchors = items.map((item) => {
+        const itemRect = item.getBoundingClientRect();
+        const center = itemRect.top + window.scrollY + itemRect.height / 2;
+        return (center - top) / height;
+      });
     }
 
     // Путь опускается сверху вниз, поэтому по нужной высоте
@@ -466,8 +483,6 @@
     }
 
     function updateTimeline() {
-      ticking = false;
-
       if (!track || !heart) return;
 
       const rect = timeline.getBoundingClientRect();
@@ -487,41 +502,91 @@
       const xInPixels = (x / 220) * track.clientWidth;
       const yInPixels = progress * track.clientHeight;
 
+      // translate3d — чтобы движение шло на GPU и не дёргалось при инерционном скролле.
       heart.style.transform =
-        `translate(${xInPixels.toFixed(2)}px, ${yInPixels.toFixed(2)}px) ` +
+        `translate3d(${xInPixels.toFixed(2)}px, ${yInPixels.toFixed(2)}px, 0) ` +
         "translate(-50%, -50%)";
 
       timeline.classList.add("is-ready");
 
-      items.forEach((item) => {
-        const itemRect = item.getBoundingClientRect();
-        const itemCenter = itemRect.top - rect.top + itemRect.height / 2;
-        const anchor = itemCenter / rect.height;
-        item.classList.toggle("is-open", progress >= anchor - 0.012);
+      items.forEach((item, index) => {
+        item.classList.toggle(
+          "is-open",
+          progress >= (anchors[index] ?? 0) - 0.012
+        );
       });
     }
 
-    function requestTimelineUpdate() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateTimeline);
+    // На iOS во время инерционного скролла событие scroll приходит не каждый кадр,
+    // поэтому позицию сердца считаем в постоянном requestAnimationFrame,
+    // пока блок находится рядом с экраном.
+    function tick() {
+      updateTimeline();
+      if (inView) frameId = window.requestAnimationFrame(tick);
+    }
+
+    function startTimeline() {
+      if (inView) return;
+      inView = true;
+      measureItems();
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(tick);
+    }
+
+    function stopTimeline() {
+      inView = false;
+      window.cancelAnimationFrame(frameId);
     }
 
     buildPathSamples();
+    measureItems();
     updateTimeline();
 
-    window.addEventListener("scroll", requestTimelineUpdate, { passive: true });
+    if ("IntersectionObserver" in window) {
+      const visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) startTimeline();
+            else stopTimeline();
+          });
+        },
+        { rootMargin: "320px 0px" }
+      );
+      visibilityObserver.observe(timeline);
+    } else {
+      startTimeline();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopTimeline();
+      else {
+        const rect = timeline.getBoundingClientRect();
+        if (rect.bottom > -320 && rect.top < window.innerHeight + 320) {
+          startTimeline();
+        }
+      }
+    });
+
     window.addEventListener("resize", () => {
       buildPathSamples();
-      requestTimelineUpdate();
+      measureItems();
+      updateTimeline();
     });
 
     if ("ResizeObserver" in window) {
       const resizeObserver = new ResizeObserver(() => {
         buildPathSamples();
-        requestTimelineUpdate();
+        measureItems();
+        updateTimeline();
       });
       resizeObserver.observe(timeline);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        measureItems();
+        updateTimeline();
+      });
     }
   }
 
