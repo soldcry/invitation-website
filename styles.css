@@ -1,7 +1,64 @@
 /* =========================================================
-   Валерия и Тимофей — 24.07.2027
-   Скрапбук-приглашение: кремовая бумага, бордо, ручные линии
+   Шрифты (OFL), оба с кириллицей и латиницей, хранятся локально.
+   Lobster — крупные заголовки, имена и акценты: жирный ретро-скрипт
+   с завитками, как на логотипе «Honey».
+   Nunito — основной текст, подписи и интерфейс: мягкая округлая
+   антиква-гротеск, как разреженная подпись «RILEY» под логотипом.
    ========================================================= */
+
+@font-face {
+  font-family: "Lobster";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/lobster-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Lobster";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/lobster-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("assets/fonts/nunito-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("assets/fonts/nunito-cyrillic-italic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("assets/fonts/nunito-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("assets/fonts/nunito-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   --cream: #f5eddf;
@@ -19,10 +76,13 @@
   --line-strong: rgba(83, 42, 35, 0.33);
   --cream-line: rgba(245, 237, 223, 0.22);
   --cream-muted: rgba(245, 237, 223, 0.72);
-  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-  --font-party: "Pacifico", "Caveat", "Segoe Script", cursive;
-  --font-display: "Ruslan Display", "Caveat", "Segoe Script", cursive;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Два шрифта, как на референсе «Honey / RILEY»:
+     Lobster — заголовки, имена и акценты; Nunito — основной текст. */
+  --font-display: "Lobster", "Segoe Script", "Brush Script MT", cursive;
+  --font-script: var(--font-display);
+  --font-party: var(--font-display);
+  --font-serif: var(--font-display);
+  --font-sans: "Nunito", "Helvetica Neue", Arial, sans-serif;
   --party-pink: #d63e78;
   --party-gold: #b17d12;
   --max: 980px;
@@ -318,26 +378,28 @@ body:has(> .envelope:not([hidden])) {
 
 .envelope__invitation-kicker {
   font-family: var(--font-sans);
-  font-size: clamp(6px, 1.7vw, 9px);
-  font-weight: 500;
+  font-size: clamp(7px, 1.9vw, 10px);
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: #9a7b5f;
 }
 
 .envelope__invitation-monogram {
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(24px, 6.6vw, 42px);
-  font-weight: 600;
-  line-height: 0.9;
+  font-weight: 400;
+  line-height: 1;
   color: var(--burgundy);
 }
 
 .envelope__invitation-names {
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(18px, 5vw, 30px);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.02;
   color: var(--ink);
 }
@@ -345,9 +407,9 @@ body:has(> .envelope:not([hidden])) {
 .envelope__invitation-date {
   margin-top: clamp(1px, 0.8vw, 4px);
   font-family: var(--font-sans);
-  font-size: clamp(6px, 1.8vw, 9px);
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-size: clamp(7px, 1.9vw, 10px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #6d574f;
 }
@@ -394,7 +456,9 @@ body:has(> .envelope:not([hidden])) {
   left: 50%;
   z-index: 3;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(20px, 5vw, 32px);
+  font-weight: 400;
   line-height: 1;
   color: rgba(134, 24, 34, 0.2);
   transform: translateX(-50%);
@@ -459,7 +523,9 @@ body:has(> .envelope:not([hidden])) {
   top: 34%;
   left: 50%;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(16px, 4.4vw, 26px);
+  font-weight: 400;
   line-height: 1;
   color: rgba(251, 246, 236, 0.52);
   transform: translateX(-50%);
@@ -627,10 +693,10 @@ body:has(> .envelope:not([hidden])) {
   margin: 0;
   padding: 8px 14px;
   font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 500;
+  font-size: 10px;
+  font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
   color: rgba(245, 237, 223, 0.62);
@@ -698,8 +764,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 @media (max-width: 420px) {
   .envelope__hint {
     bottom: 20px;
-    font-size: 8px;
-    letter-spacing: 0.24em;
+    font-size: 9px;
+    letter-spacing: 0.16em;
   }
 }
 
@@ -713,8 +779,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
     left: 22px;
     bottom: 16px;
     align-items: flex-start;
-    font-size: 8px;
-    letter-spacing: 0.22em;
+    font-size: 9px;
+    letter-spacing: 0.16em;
     transform: none;
     animation-name: envelopeHintLandscape;
   }
@@ -772,10 +838,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .section-kicker {
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -786,10 +852,11 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .script-title {
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(48px, 7vw, 72px);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: 0.005em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
   color: var(--burgundy);
 }
 
@@ -802,10 +869,11 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .section-title {
   margin-top: 10px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(48px, 7.2vw, 76px);
-  font-weight: 600;
-  line-height: 0.88;
-  letter-spacing: 0.005em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
   color: var(--burgundy);
 }
 
@@ -849,8 +917,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .masthead__mark {
   justify-self: start;
   font-family: var(--font-script);
-  font-size: 26px;
-  font-weight: 600;
+  font-style: normal;
+  font-size: 27px;
+  font-weight: 400;
   line-height: 1;
   color: var(--burgundy);
   transform: rotate(-4deg);
@@ -861,10 +930,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .masthead__date {
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.21em;
+  letter-spacing: 0.17em;
   text-align: center;
   text-transform: uppercase;
   color: var(--ink);
@@ -879,10 +948,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   justify-self: end;
   padding-bottom: 3px;
   border-bottom: 1px solid currentColor;
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--burgundy);
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -911,10 +980,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .hero__title {
   margin-top: clamp(6px, 1.4vw, 16px);
   font-family: var(--font-display);
-  font-size: clamp(54px, 9.4vw, 92px);
+  font-size: clamp(50px, 8.8vw, 88px);
   font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: 0.005em;
+  line-height: 0.96;
+  letter-spacing: -0.012em;
   color: var(--party-gold);
   transform: rotate(-1.5deg);
   text-wrap: balance;
@@ -922,7 +991,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .hero__title span {
   display: block;
-  margin-top: 0.1em;
+  margin-top: 0.02em;
   margin-left: clamp(30px, 9vw, 120px);
   color: var(--party-pink);
   transform: rotate(1.4deg);
@@ -951,25 +1020,26 @@ html.envelope-open .envelope.is-leaving ~ .page {
   position: absolute;
   z-index: 1;
   font-family: var(--font-party);
+  font-style: normal;
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 1;
   white-space: nowrap;
   pointer-events: none;
 }
 
 .hero__word--bride-far,
 .hero__word--groom-far {
-  font-size: clamp(19px, 2.7vw, 26px);
+  font-size: clamp(21px, 3vw, 30px);
 }
 
 .hero__word--bride-near,
 .hero__word--groom-near {
-  font-size: clamp(20px, 3vw, 30px);
+  font-size: clamp(22px, 3.6vw, 36px);
 }
 
 .hero__word--bride-main,
 .hero__word--groom-main {
-  font-size: clamp(34px, 5.9vw, 48px);
+  font-size: clamp(36px, 6.8vw, 58px);
 }
 
 .hero__word--bride-far {
@@ -1008,8 +1078,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .hero__word--groom-near {
-  top: 260px;
-  right: -1%;
+  top: 318px;
+  right: -10%;
+  z-index: 4;
   color: var(--party-pink);
   transform: rotate(10deg);
 }
@@ -1021,9 +1092,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
   display: flex;
   align-items: flex-start;
   font-family: var(--font-display);
-  font-size: clamp(31px, 5.4vw, 48px);
+  font-size: clamp(29px, 5vw, 44px);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.95;
   white-space: nowrap;
   text-transform: uppercase;
   pointer-events: none;
@@ -1216,6 +1287,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .hero__listen-word {
   font-family: var(--font-party);
+  font-style: normal;
   font-size: clamp(21px, 2.6vw, 27px);
   font-weight: 400;
   line-height: 1.2;
@@ -1323,15 +1395,16 @@ html.envelope-open .envelope.is-leaving ~ .page {
   z-index: 3;
   display: inline-block;
   margin-top: clamp(20px, 3.2vw, 32px);
-  padding: 8px 35px 13px;
+  padding: 7px 35px 12px;
   color: var(--cream);
   background: var(--burgundy);
   clip-path: polygon(0 12%, 5% 2%, 96% 0, 100% 10%, 98% 82%, 100% 100%, 3% 96%, 0 100%, 2% 47%);
   filter: drop-shadow(0 6px 10px rgba(69, 15, 20, 0.16));
   font-family: var(--font-script);
-  font-size: clamp(31px, 4.2vw, 46px);
-  font-weight: 600;
-  line-height: 1;
+  font-style: normal;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
   transform: rotate(-2.2deg);
 }
 
@@ -1342,10 +1415,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   justify-content: center;
   gap: 9px;
   margin-top: 20px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1399,9 +1472,11 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .invite__heart {
   position: absolute;
-  top: 26px;
-  right: 12%;
-  width: 21px;
+  top: 18px;
+  right: 4%;
+  width: 22px;
+  height: auto;
+  aspect-ratio: 48 / 44;
   color: var(--burgundy);
   opacity: 0.55;
   transform: rotate(14deg);
@@ -1427,8 +1502,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .invite__hello {
   margin-bottom: 13px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(27px, 3.3vw, 33px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--burgundy);
 }
@@ -1436,22 +1512,23 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .invite__lead {
   margin-bottom: 14px;
   color: var(--ink) !important;
-  font-size: 16px !important;
-  line-height: 1.72 !important;
+  font-size: 17px !important;
+  line-height: 1.65 !important;
 }
 
 .invite__story > p:not(.invite__hello):not(.invite__lead):not(.invite__signature) {
   margin-bottom: 14px;
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.68;
   color: var(--body);
 }
 
 .invite__signature {
   margin-top: 23px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(28px, 3.3vw, 33px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.05;
   color: var(--burgundy);
   transform: rotate(-2deg);
@@ -1476,8 +1553,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .calendar__month,
 .calendar__year {
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(42px, 5.4vw, 58px);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 0.9;
   color: var(--burgundy);
 }
@@ -1500,10 +1578,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .calendar__weekdays span {
   padding: 10px 4px 8px;
   border-right: 1px solid var(--line);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-align: center;
   text-transform: lowercase;
   color: var(--muted);
@@ -1527,7 +1605,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   min-height: clamp(82px, 11vw, 104px);
   border-right: 1px solid var(--line);
   font-size: clamp(26px, 3.2vw, 32px);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -1550,14 +1628,16 @@ html.envelope-open .envelope.is-leaving ~ .page {
   position: relative;
   z-index: 1;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(42px, 5.2vw, 54px);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1;
 }
 
 .calendar__place {
   margin-top: 12px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: 24px;
   line-height: 1;
   text-align: center;
@@ -1578,10 +1658,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1591,8 +1671,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
   align-items: baseline;
   gap: 4px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: 25px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
@@ -1615,10 +1696,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   min-height: 47px;
   padding: 12px 25px;
   border: 1px solid transparent;
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.15em;
   text-align: center;
   text-transform: uppercase;
   transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
@@ -1661,10 +1742,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   gap: 8px;
   padding: 4px 0 5px;
   border-bottom: 1px solid rgba(134, 24, 34, 0.35);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--burgundy);
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -1777,26 +1858,27 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .venue__name {
-  font-size: clamp(22px, 3vw, 28px);
-  font-weight: 500;
+  font-size: clamp(23px, 3.1vw, 30px);
+  font-weight: 600;
   line-height: 1.35;
   color: var(--cream);
 }
 
 .venue__address {
   margin-top: 7px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.6;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.07em;
   color: var(--cream-muted);
 }
 
 .venue__time {
   margin-top: 11px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(26px, 3.4vw, 32px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--beige);
 }
@@ -1840,8 +1922,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .venue__hint {
   max-width: 38ch;
   margin: 15px auto 0;
-  font-size: 11.5px;
-  line-height: 1.7;
+  font-size: 13.5px;
+  line-height: 1.62;
   color: var(--cream-muted);
 }
 
@@ -1883,6 +1965,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .schedule__date {
   margin-top: 16px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: 24px;
   line-height: 1;
   color: var(--body);
@@ -1979,30 +2062,31 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .timeline__time {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(39px, 4.9vw, 52px);
-  font-weight: 600;
-  line-height: 0.9;
+  font-weight: 400;
+  line-height: 1;
   color: var(--burgundy);
   white-space: nowrap;
 }
 
 .timeline__content h3 {
   margin-bottom: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.12em;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
 .timeline__content p {
   max-width: 29ch;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.68;
+  line-height: 1.6;
   color: var(--body);
 }
 
@@ -2112,9 +2196,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   gap: 9px;
   margin-top: clamp(26px, 4vw, 36px);
   font-family: var(--font-script);
-  font-size: clamp(40px, 6vw, 60px);
-  font-weight: 600;
-  line-height: 1;
+  font-style: normal;
+  font-size: clamp(38px, 5.6vw, 56px);
+  font-weight: 400;
+  line-height: 1.05;
   color: var(--cream);
   text-wrap: balance;
 }
@@ -2134,10 +2219,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .snapshots__caption {
   margin-top: 10px;
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 500;
   line-height: 1.6;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--cream-muted);
 }
@@ -2217,9 +2302,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .dresscode__copy h3 {
   margin-bottom: 12px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(36px, 4.8vw, 48px);
-  font-weight: 600;
-  line-height: 0.9;
+  font-weight: 400;
+  line-height: 1;
   color: var(--burgundy);
   text-align: center;
 }
@@ -2228,16 +2314,16 @@ html.envelope-open .envelope.is-leaving ~ .page {
   max-width: 49ch;
   margin-right: auto;
   margin-left: auto;
-  font-size: 14.5px;
-  line-height: 1.75;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: var(--body);
 }
 
 .dresscode__note {
   max-width: 49ch;
   margin: 13px auto 0;
-  font-size: 12px !important;
-  line-height: 1.65 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
   color: var(--muted) !important;
 }
 
@@ -2294,9 +2380,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .paper-note h3 {
   margin-bottom: 8px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(30px, 3.6vw, 35px);
-  font-weight: 600;
-  line-height: 0.95;
+  font-weight: 400;
+  line-height: 1.02;
   color: var(--burgundy);
   text-align: center;
 }
@@ -2305,8 +2392,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   max-width: 36ch;
   margin-right: auto;
   margin-left: auto;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.62;
   color: var(--body);
 }
 
@@ -2317,9 +2404,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   gap: 9px;
   margin-top: clamp(36px, 5vw, 50px);
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(29px, 3.8vw, 37px);
-  font-weight: 500;
-  line-height: 1;
+  font-weight: 400;
+  line-height: 1.1;
   text-align: center;
   color: var(--burgundy);
 }
@@ -2340,7 +2428,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   position: relative;
   z-index: 4;
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   align-items: start;
   gap: clamp(34px, 5.4vw, 64px);
   max-width: 880px;
@@ -2356,8 +2444,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .rsvp .section-title {
   margin-top: 12px;
-  font-size: clamp(47px, 6.2vw, 66px);
-  line-height: 0.88;
+  font-size: clamp(38px, 4.3vw, 54px);
+  line-height: 1.02;
   text-align: center;
 }
 
@@ -2370,8 +2458,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .rsvp__lead {
   margin-top: 25px;
-  font-size: 14.5px;
-  line-height: 1.75;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: rgba(245, 237, 223, 0.86);
 }
 
@@ -2382,8 +2470,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .rsvp__note {
   margin-top: 12px;
-  font-size: 11.5px;
-  line-height: 1.7;
+  font-size: 12.5px;
+  line-height: 1.62;
   color: var(--cream-muted);
 }
 
@@ -2398,8 +2486,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .rsvp__monogram {
   font-family: var(--font-script);
+  font-style: normal;
   font-size: 34px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--cream);
 }
@@ -2413,10 +2502,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .rsvp__heart {
   position: absolute;
-  top: 21%;
-  right: 8%;
+  top: clamp(56px, 7vw, 78px);
+  left: 4.5%;
   z-index: 1;
   width: 24px;
+  height: auto;
+  aspect-ratio: 48 / 44;
   color: var(--beige);
   opacity: 0.38;
   transform: rotate(16deg);
@@ -2437,8 +2528,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-script);
+  font-style: normal;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--burgundy);
 }
@@ -2451,10 +2543,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .field > legend {
   display: block;
   margin-bottom: 7px;
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -2472,7 +2564,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   border-radius: 0;
   outline: 0;
   background: transparent;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
   color: var(--ink);
@@ -2486,6 +2578,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .field > input::placeholder,
 .field > textarea::placeholder {
+  font-style: italic;
   color: rgba(80, 59, 51, 0.42);
   opacity: 1;
 }
@@ -2510,7 +2603,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   padding: 10px 13px;
   border: 1px solid rgba(83, 42, 35, 0.26);
   background: rgba(255, 255, 255, 0.28);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--ink);
   cursor: pointer;
@@ -2582,7 +2675,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .form-status {
   min-height: 0;
   margin-top: 10px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.55;
   color: var(--burgundy);
 }
@@ -2601,10 +2694,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .rsvp__privacy {
   margin-top: 10px;
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 400;
   line-height: 1.55;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--muted);
 }
 
@@ -2663,9 +2756,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .finale__script {
   font-family: var(--font-script);
-  font-size: clamp(56px, 8.4vw, 88px);
-  font-weight: 600;
-  line-height: 0.88;
+  font-style: normal;
+  font-size: clamp(48px, 7.4vw, 80px);
+  font-weight: 400;
+  line-height: 1;
   color: var(--cream);
   text-wrap: balance;
   text-shadow: 0 3px 26px rgba(31, 5, 8, 0.22);
@@ -2674,8 +2768,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .finale__label {
   margin-top: clamp(19px, 3vw, 27px);
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(23px, 3vw, 29px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--cream-muted);
 }
@@ -2708,18 +2803,19 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .finale__caption {
   margin-top: 7px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(17px, 2.1vw, 21px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--cream-muted);
 }
 
 .finale__date {
   margin-top: clamp(25px, 4vw, 37px);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.21em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(245, 237, 223, 0.76);
 }
@@ -2727,8 +2823,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .finale__note {
   margin-top: 8px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: clamp(26px, 3.2vw, 31px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--cream);
 }
@@ -2749,18 +2846,19 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .footer__script {
   font-family: var(--font-script);
-  font-size: clamp(52px, 7.4vw, 76px);
-  font-weight: 600;
-  line-height: 0.88;
+  font-style: normal;
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 400;
+  line-height: 1;
   color: var(--burgundy);
 }
 
 .footer__date {
   margin-top: 15px;
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -2768,8 +2866,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .footer__names {
   margin-top: 20px;
   font-family: var(--font-script);
+  font-style: normal;
   font-size: 29px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.05;
   color: var(--ink);
 }
@@ -2782,18 +2881,19 @@ html.envelope-open .envelope.is-leaving ~ .page {
   margin-top: clamp(35px, 5vw, 47px);
   padding-top: 17px;
   border-top: 1px solid var(--line);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .footer__mark {
   font-family: var(--font-script);
+  font-style: normal;
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
@@ -2803,8 +2903,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .footer__bottom .text-button {
   padding: 0;
   border-bottom: 0;
-  font-size: 8px;
-  letter-spacing: 0.14em;
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
 }
 
 .footer__bottom a {
@@ -2833,10 +2933,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   color: var(--cream);
   background: var(--burgundy);
   box-shadow: 0 8px 24px rgba(24, 6, 8, 0.28);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   opacity: 0;
   visibility: hidden;
@@ -2878,6 +2978,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 /* ---------- Адаптив ---------- */
 
 @media (max-width: 899px) {
+  .hero__word--groom-near {
+    display: none;
+  }
+
   body {
     background-image: none;
     background-color: var(--cream);
@@ -2926,8 +3030,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .rsvp__heart {
-    top: 12%;
-    right: 9%;
+    top: 58px;
+    left: 6%;
   }
 }
 
@@ -3070,8 +3174,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 @media (max-width: 520px) {
   .section-kicker {
-    font-size: 9.5px;
-    letter-spacing: 0.17em;
+    font-size: 10px;
+    letter-spacing: 0.15em;
   }
 
   .masthead {
@@ -3079,12 +3183,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .masthead__mark {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .masthead__date {
-    font-size: 8px;
-    letter-spacing: 0.14em;
+    font-size: 9px;
+    letter-spacing: 0.11em;
   }
 
   .masthead__date span {
@@ -3092,8 +3196,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .masthead__link {
-    font-size: 8px;
-    letter-spacing: 0.12em;
+    font-size: 9px;
+    letter-spacing: 0.1em;
   }
 
   .hero {
@@ -3101,8 +3205,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .hero__title {
-    font-size: clamp(40px, 13vw, 64px);
-    line-height: 0.94;
+    font-size: clamp(40px, 12vw, 60px);
+    line-height: 0.98;
   }
 
   .hero__title span {
@@ -3154,7 +3258,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .hero__arc {
     top: 78px;
-    font-size: 24px;
+    font-size: 21px;
   }
 
   .hero__arc--bride {
@@ -3224,18 +3328,18 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .hero__ribbon {
-    padding: 8px 28px 12px;
-    font-size: clamp(30px, 9.2vw, 39px);
+    padding: 7px 28px 11px;
+    font-size: clamp(28px, 8.6vw, 36px);
   }
 
   .hero__meta {
     gap: 7px;
-    font-size: 8.5px;
-    letter-spacing: 0.14em;
+    font-size: 9.5px;
+    letter-spacing: 0.11em;
   }
 
   .section-title {
-    font-size: clamp(46px, 14.4vw, 60px);
+    font-size: clamp(38px, 11.6vw, 54px);
   }
 
   .section-head {
@@ -3259,8 +3363,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .calendar__weekdays span {
-    font-size: 7.5px;
-    letter-spacing: 0.05em;
+    font-size: 9px;
+    letter-spacing: 0.04em;
   }
 
   .calendar__days > span {
@@ -3276,8 +3380,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .calendar__countdown {
-    font-size: 7.5px;
-    letter-spacing: 0.12em;
+    font-size: 9px;
+    letter-spacing: 0.09em;
   }
 
   .calendar__count {
@@ -3298,12 +3402,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .venue__name {
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .venue__address {
-    font-size: 10px;
-    letter-spacing: 0.06em;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
   }
 
   .venue__photo {
@@ -3320,13 +3424,13 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .venue__hint {
-    font-size: 10.5px;
+    font-size: 12.5px;
   }
 
   .button {
     min-height: 45px;
     padding: 11px 20px;
-    font-size: 8px;
+    font-size: 9.5px;
   }
 
   .schedule {
@@ -3336,7 +3440,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .schedule__date {
     margin-top: 13px;
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .timeline {
@@ -3353,18 +3457,18 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .timeline__time {
-    margin-bottom: 7px;
+    margin-bottom: 5px;
     font-size: 38px;
   }
 
   .timeline__content h3 {
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
   }
 
   .timeline__content p {
-    font-size: 12.5px;
-    line-height: 1.64;
+    font-size: 13.5px;
+    line-height: 1.58;
   }
 
   .schedule__footer {
@@ -3387,7 +3491,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   .snapshots__names {
     gap: 7px;
     margin-top: 24px;
-    font-size: clamp(35px, 10.3vw, 48px);
+    font-size: clamp(32px, 9.2vw, 44px);
   }
 
   .snapshots__names svg {
@@ -3397,8 +3501,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .snapshots__caption {
     margin-top: 9px;
-    font-size: 8px;
-    letter-spacing: 0.14em;
+    font-size: 9px;
+    letter-spacing: 0.11em;
   }
 
   .details {
@@ -3411,15 +3515,15 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .dresscode__copy h3 {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .dresscode__copy p {
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
 
   .dresscode__note {
-    font-size: 11.5px !important;
+    font-size: 12.5px !important;
   }
 
   .details__notes {
@@ -3440,12 +3544,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .paper-note p {
-    font-size: 12.5px;
+    font-size: 13.5px;
   }
 
   .details__quote {
     margin-top: 34px;
-    font-size: 29px;
+    font-size: 27px;
   }
 
   .rsvp {
@@ -3454,16 +3558,16 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .rsvp .section-title {
-    font-size: clamp(45px, 13.5vw, 58px);
+    font-size: clamp(34px, 11.4vw, 52px);
   }
 
   .rsvp__lead {
     margin-top: 21px;
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
 
   .rsvp__note {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .rsvp__signature {
@@ -3484,19 +3588,19 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .field > label,
   .field > legend {
-    font-size: 8px;
-    letter-spacing: 0.13em;
+    font-size: 9px;
+    letter-spacing: 0.1em;
   }
 
   .field > input,
   .field > textarea {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .choice {
     min-height: 40px;
     padding: 8px 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .finale {
@@ -3505,7 +3609,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .finale__script {
-    font-size: clamp(49px, 15vw, 64px);
+    font-size: clamp(40px, 12vw, 58px);
   }
 
   .finale__label {
@@ -3529,8 +3633,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .finale__date {
     margin-top: 25px;
-    font-size: 8px;
-    letter-spacing: 0.16em;
+    font-size: 9px;
+    letter-spacing: 0.12em;
   }
 
   .finale__note {
@@ -3546,7 +3650,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .footer__script {
-    font-size: 58px;
+    font-size: clamp(34px, 10vw, 44px);
   }
 
   .footer__bottom {
@@ -3572,7 +3676,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .hero__title {
-    font-size: min(45px, 12.6vw);
+    font-size: min(42px, 11.6vw);
   }
 
   .hero__heart--one,
@@ -3597,7 +3701,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 
   .calendar__weekdays span {
-    font-size: 6.5px;
+    font-size: 8.5px;
   }
 
   .details__quote {
