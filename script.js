@@ -369,13 +369,14 @@
         return;
       }
 
+      const coming = attendance === "yes";
       const payload = {
         name,
-        attendance,
-        diet,
-        song,
-        submittedAt: new Date().toISOString(),
-        _subject: "RSVP — Валерия и Тимофей",
+        attendance: coming ? "Да, с радостью приду" : "К сожалению, не смогу прийти",
+        diet: diet || "—",
+        song: song || "—",
+        submittedAt: new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" }),
+        _subject: `Анкета гостя: ${name} — ${coming ? "придёт" : "не сможет прийти"}`,
       };
 
       const originalText = submitButton.textContent;
@@ -395,7 +396,12 @@
 
           if (!response.ok) throw new Error("RSVP request failed");
 
-          showStatus("Спасибо! Мы получили ваш ответ и очень ждём встречи 24 июля.", "success");
+          const successMessage =
+            attendance === "yes"
+              ? "Спасибо! Мы получили ваш ответ и очень ждём встречи 24 июля."
+              : "Спасибо, что ответили. Нам будет вас не хватать — обязательно увидимся в другой раз!";
+
+          showStatus(successMessage, "success");
           form.reset();
         } else {
           await new Promise((resolve) => window.setTimeout(resolve, 650));
