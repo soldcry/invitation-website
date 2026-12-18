@@ -12,9 +12,8 @@
     title: "Свадьба Валерии и Тимофея",
     venue: "Площадка «Для вас», Пенза, ул. Рахманинова, 3",
 
-    // Чтобы форма отправляла ответы, вставьте endpoint Formspree,
-    // например "https://formspree.io/f/xxxxxxxx". Пока пусто — работает демо-режим.
-    rsvpEndpoint: "",
+    // Форма Formspree: ответы приходят на почту и видны в кабинете Formspree.
+    rsvpEndpoint: "https://formspree.io/f/xaejddqq",
   };
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
