@@ -1095,7 +1095,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .hero__arc--groom {
-  left: 84%;
+  /* Центр дуги — ровно над головой жениха: 50% портрета + смещение
+     головы внутри картинки (0.362 от ширины фигуры, но не больше 590px). */
+  left: calc(50% + min(36.2%, 213.5px));
   color: var(--party-accent);
 }
 
@@ -3212,10 +3214,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .hero__arc--bride {
     left: 34%;
-  }
-
-  .hero__arc--groom {
-    left: 82%;
   }
 
   .hero__bloom--one {
