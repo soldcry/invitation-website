@@ -1,9 +1,7 @@
 /* =========================================================
-   Шрифты (OFL), оба с кириллицей и латиницей, хранятся локально.
-   Lobster — крупные заголовки, имена и акценты: жирный ретро-скрипт
-   с завитками, как на логотипе «Honey».
-   Nunito — основной текст, подписи и интерфейс: мягкая округлая
-   антиква-гротеск, как разреженная подпись «RILEY» под логотипом.
+   Шрифт (OFL) с кириллицей и латиницей хранится локально.
+   Lobster — жирный ретро-скрипт с завитками, как на логотипе «Honey»:
+   им набраны и заголовки, и весь основной текст, подписи и интерфейс.
    ========================================================= */
 
 @font-face {
@@ -24,42 +22,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("assets/fonts/nunito-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: "Nunito";
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("assets/fonts/nunito-cyrillic-italic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("assets/fonts/nunito-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Nunito";
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("assets/fonts/nunito-latin-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 :root {
   --cream: #f5eddf;
   --cream-light: #fbf6ec;
@@ -76,15 +38,14 @@
   --line-strong: rgba(83, 42, 35, 0.33);
   --cream-line: rgba(245, 237, 223, 0.22);
   --cream-muted: rgba(245, 237, 223, 0.72);
-  /* Два шрифта, как на референсе «Honey / RILEY»:
-     Lobster — заголовки, имена и акценты; Nunito — основной текст. */
+  /* Один шрифт, как на референсе «Honey»: Lobster везде. */
   --font-display: "Lobster", "Segoe Script", "Brush Script MT", cursive;
   --font-script: var(--font-display);
   --font-party: var(--font-display);
   --font-serif: var(--font-display);
-  --font-sans: "Nunito", "Helvetica Neue", Arial, sans-serif;
-  --party-pink: #d63e78;
-  --party-gold: #b17d12;
+  --font-sans: var(--font-display);
+  /* Единый акцент первого экрана — бордовый, как у остального сайта */
+  --party-accent: var(--burgundy);
   --max: 980px;
   --pad: clamp(22px, 5.2vw, 62px);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -107,6 +68,7 @@ body {
   min-height: 100vh;
   margin: 0;
   font-family: var(--font-sans);
+  font-synthesis: none;
   color: var(--ink);
   background-color: #1c1413;
   background-image:
@@ -984,7 +946,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.012em;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-1.5deg);
   text-wrap: balance;
 }
@@ -993,7 +955,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   display: block;
   margin-top: 0.02em;
   margin-left: clamp(30px, 9vw, 120px);
-  color: var(--party-pink);
+  color: var(--party-accent);
   transform: rotate(1.4deg);
 }
 
@@ -1045,35 +1007,35 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .hero__word--bride-far {
   top: 2px;
   left: 3%;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-11deg);
 }
 
 .hero__word--bride-main {
   top: 26px;
   left: 7%;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-8deg);
 }
 
 .hero__word--bride-near {
   top: 258px;
   left: -1%;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-9deg);
 }
 
 .hero__word--groom-far {
   top: 2px;
   right: 3%;
-  color: var(--party-pink);
+  color: var(--party-accent);
   transform: rotate(11deg);
 }
 
 .hero__word--groom-main {
   top: 28px;
   right: 4%;
-  color: var(--party-pink);
+  color: var(--party-accent);
   transform: rotate(7deg);
 }
 
@@ -1081,7 +1043,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 318px;
   right: -10%;
   z-index: 4;
-  color: var(--party-pink);
+  color: var(--party-accent);
   transform: rotate(10deg);
 }
 
@@ -1135,18 +1097,18 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .hero__arc--bride {
   left: 33.5%;
-  color: var(--party-pink);
+  color: var(--party-accent);
 }
 
 .hero__arc--groom {
   left: 84%;
-  color: var(--party-gold);
+  color: var(--party-accent);
 }
 
 .hero__bloom {
   position: absolute;
   z-index: 1;
-  color: var(--party-pink);
+  color: var(--party-accent);
   opacity: 0.92;
 }
 
@@ -1168,7 +1130,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 70%;
   left: 0;
   width: 23px;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-26deg);
 }
 
@@ -1176,7 +1138,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 55%;
   left: 13%;
   width: 22px;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(8deg);
 }
 
@@ -1184,7 +1146,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 40%;
   right: -2%;
   width: 36px;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(14deg);
 }
 
@@ -1192,7 +1154,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 50%;
   right: 7%;
   width: 28px;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-8deg);
 }
 
@@ -1214,7 +1176,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 43%;
   left: 46%;
   width: 18px;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(12deg);
 }
 
@@ -1236,14 +1198,14 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 46%;
   right: 16%;
   width: 21px;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-24deg);
 }
 
 .hero__spark {
   position: absolute;
   z-index: 1;
-  color: var(--party-gold);
+  color: var(--party-accent);
   opacity: 0.85;
 }
 
@@ -1258,7 +1220,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 47%;
   left: 53%;
   width: 12px;
-  color: var(--party-pink);
+  color: var(--party-accent);
   transform: rotate(-8deg);
 }
 
@@ -1273,7 +1235,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   left: 5%;
   bottom: 6%;
   width: 12px;
-  color: var(--party-pink);
+  color: var(--party-accent);
   transform: rotate(-10deg);
 }
 
@@ -1291,7 +1253,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(21px, 2.6vw, 27px);
   font-weight: 400;
   line-height: 1.2;
-  color: var(--party-gold);
+  color: var(--party-accent);
   transform: rotate(-2deg);
 }
 
@@ -3713,6 +3675,268 @@ html.envelope-open .envelope.is-leaving ~ .page {
   .page {
     margin: 34px auto 44px;
     box-shadow: 0 34px 90px rgba(0, 0, 0, 0.46);
+  }
+}
+
+/* ---------- Lobster: подписи и основной текст ---------- */
+/* Lobster — единственный шрифт сайта, поэтому мелкие подписи набраны
+   крупнее и без широкой разрядки: строчные буквы скрипта не любят трекинг. */
+.section-kicker {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+.masthead__date {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.masthead__link {
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.hero__meta {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+.calendar__weekdays span {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.calendar__countdown {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.button {
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.text-button {
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.timeline__content h3 {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.snapshots__caption {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+.field > label,
+.field > legend {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.rsvp__privacy {
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+.finale__date {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+.footer__date {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+.footer__bottom {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.footer__bottom .text-button {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.quick-rsvp {
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.envelope__invitation-kicker {
+  font-size: clamp(10px, 2.6vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.envelope__invitation-date {
+  font-size: clamp(10px, 2.6vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.envelope__hint {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+/* Основной текст чуть крупнее: у скрипта меньше строчная высота. */
+.invite__lead {
+  font-size: 18px;
+}
+
+.invite__story > p:not(.invite__hello):not(.invite__lead):not(.invite__signature) {
+  font-size: 17px;
+}
+
+.venue__address {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.venue__hint {
+  font-size: 15px;
+}
+
+.timeline__content p {
+  font-size: 15.5px;
+}
+
+.dresscode__copy p {
+  font-size: 16.5px;
+}
+
+.dresscode__note {
+  font-size: 14px !important;
+}
+
+.paper-note p {
+  font-size: 16.5px;
+}
+
+.rsvp__lead {
+  font-size: 16px;
+}
+
+.rsvp__note {
+  font-size: 14px;
+}
+
+.choice {
+  font-size: 15px;
+}
+
+.field > input,
+.field > textarea {
+  font-size: 16px;
+}
+
+@media (max-width: 520px) {
+  .section-kicker {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .masthead__date {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .masthead__link {
+    font-size: 11px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero__meta {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  .calendar__weekdays span {
+    font-size: 11px;
+    letter-spacing: 0.01em;
+  }
+
+  .calendar__countdown {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  .venue__address {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+
+  .venue__hint {
+    font-size: 14px;
+  }
+
+  .timeline__content h3 {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .timeline__content p {
+    font-size: 14.5px;
+  }
+
+  .snapshots__caption {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  .dresscode__copy p {
+    font-size: 15.5px;
+  }
+
+  .dresscode__note {
+    font-size: 13.5px !important;
+  }
+
+  .paper-note p {
+    font-size: 15px;
+  }
+
+  .rsvp__lead {
+    font-size: 15px;
+  }
+
+  .rsvp__note {
+    font-size: 13px;
+  }
+
+  .field > label,
+  .field > legend {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  .choice {
+    font-size: 14px;
+  }
+
+  .finale__date {
+    font-size: 11px;
+    letter-spacing: 0.05em;
   }
 }
 
