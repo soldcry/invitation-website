@@ -983,11 +983,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
   pointer-events: none;
 }
 
-.hero__word--bride-far,
-.hero__word--groom-far {
-  font-size: clamp(21px, 3vw, 30px);
-}
-
 .hero__word--bride-near,
 .hero__word--groom-near {
   font-size: clamp(22px, 3.6vw, 36px);
@@ -996,13 +991,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .hero__word--bride-main,
 .hero__word--groom-main {
   font-size: clamp(36px, 6.8vw, 58px);
-}
-
-.hero__word--bride-far {
-  top: 2px;
-  left: 3%;
-  color: var(--party-accent);
-  transform: rotate(-11deg);
 }
 
 .hero__word--bride-main {
@@ -1017,13 +1005,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
   left: -1%;
   color: var(--party-accent);
   transform: rotate(-9deg);
-}
-
-.hero__word--groom-far {
-  top: 2px;
-  right: 3%;
-  color: var(--party-accent);
-  transform: rotate(11deg);
 }
 
 .hero__word--groom-main {
@@ -1096,7 +1077,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .hero__arc--groom {
   /* Центр дуги — ровно над головой жениха: 50% портрета + смещение
-     головы внутри картинки (0.362 от ширины фигуры, но не больше 590px). */
+     головы внутри картинки (0.362 от ширины фигуры, но не больше 590px).
+     Верх поднят выше, чем у «Валерии»: голова жениха на фото выше,
+     а дуга не должна касаться головы. */
+  top: 110px;
   left: calc(50% + min(36.2%, 213.5px));
   color: var(--party-accent);
 }
@@ -1196,6 +1180,25 @@ html.envelope-open .envelope.is-leaving ~ .page {
   width: 21px;
   color: var(--party-accent);
   transform: rotate(-24deg);
+}
+
+/* Декор вместо маленьких слов «невеста» и «жених» в верхних углах. */
+.hero__bloom--thirteen {
+  top: 0;
+  left: 2%;
+  z-index: 0;
+  width: 26px;
+  height: 26px;
+  transform: rotate(-14deg);
+}
+
+.hero__bloom--fourteen {
+  top: 0;
+  right: 1%;
+  z-index: 0;
+  width: 24px;
+  height: 24px;
+  transform: rotate(16deg);
 }
 
 .hero__spark {
@@ -1414,6 +1417,27 @@ html.envelope-open .envelope.is-leaving ~ .page {
   width: 22px;
   transform: rotate(8deg);
   opacity: 0.5;
+}
+
+.hero__heart--four {
+  top: 4px;
+  left: 24%;
+  z-index: 0;
+  width: 18px;
+  height: 17px;
+  transform: rotate(-10deg);
+  opacity: 0.7;
+}
+
+.hero__heart--five {
+  top: 8px;
+  right: 22%;
+  z-index: 0;
+  width: 15px;
+  height: 14px;
+  color: var(--brown);
+  transform: rotate(12deg);
+  opacity: 0.65;
 }
 
 /* ---------- Приглашение и календарь ---------- */
@@ -3009,6 +3033,20 @@ html.envelope-open .envelope.is-leaving ~ .page {
     width: 18px;
   }
 
+  .hero__heart--four {
+    top: 2px;
+    left: 23%;
+    width: 13px;
+    height: 12px;
+  }
+
+  .hero__heart--five {
+    top: 2px;
+    right: 22%;
+    width: 11px;
+    height: 10px;
+  }
+
   .venue__heart--one {
     top: 19%;
     left: 3%;
@@ -3172,11 +3210,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
     padding-top: 120px;
   }
 
-  .hero__word--bride-far,
-  .hero__word--groom-far {
-    font-size: 18px;
-  }
-
   .hero__word--bride-main,
   .hero__word--groom-main {
     font-size: 35px;
@@ -3192,16 +3225,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
     right: 1%;
   }
 
-  .hero__word--bride-far {
-    top: 0;
-    left: 0;
-  }
-
-  .hero__word--groom-far {
-    top: 0;
-    right: 0;
-  }
-
   .hero__word--bride-near,
   .hero__word--groom-near {
     display: none;
@@ -3214,6 +3237,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .hero__arc--bride {
     left: 34%;
+  }
+
+  .hero__arc--groom {
+    top: 72px;
   }
 
   .hero__bloom--one {
@@ -3262,6 +3289,20 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .hero__bloom--twelve {
     width: 15px;
+  }
+
+  .hero__bloom--thirteen {
+    top: -3px;
+    left: 1%;
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero__bloom--fourteen {
+    top: -3px;
+    right: 1%;
+    width: 17px;
+    height: 17px;
   }
 
   .hero__spark--one,
