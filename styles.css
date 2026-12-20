@@ -34,8 +34,7 @@
   --beige: #d8c6ae;
   --sage: #aeb7a1;
   --brown: #8a6a4f;
-  /* Тёмные оттенки из той же палитры для текста: шалфей конверта и золото сургуча. */
-  --olive: #4f6846;
+  /* Тёплое золото сургуча — для текстовых акцентов на кремовой бумаге. */
   --ochre: #8a6330;
   --line: rgba(83, 42, 35, 0.18);
   --line-strong: rgba(83, 42, 35, 0.33);
@@ -986,11 +985,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
   pointer-events: none;
 }
 
-.hero__word--bride-near,
-.hero__word--groom-near {
-  font-size: clamp(22px, 3.6vw, 36px);
-}
-
 .hero__word--bride-main,
 .hero__word--groom-main {
   font-size: clamp(36px, 6.8vw, 58px);
@@ -1003,26 +997,11 @@ html.envelope-open .envelope.is-leaving ~ .page {
   transform: rotate(-8deg);
 }
 
-.hero__word--bride-near {
-  top: 258px;
-  left: -1%;
-  color: var(--party-accent);
-  transform: rotate(-9deg);
-}
-
 .hero__word--groom-main {
   top: 28px;
   right: 4%;
   color: var(--party-accent);
   transform: rotate(7deg);
-}
-
-.hero__word--groom-near {
-  top: 318px;
-  right: -10%;
-  z-index: 4;
-  color: var(--party-accent);
-  transform: rotate(10deg);
 }
 
 .hero__arc {
@@ -2671,7 +2650,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .form-status.is-success {
-  color: #4f6846;
+  color: var(--ochre);
 }
 
 .rsvp__privacy {
@@ -2956,10 +2935,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
 /* ---------- Адаптив ---------- */
 
 @media (max-width: 899px) {
-  .hero__word--groom-near {
-    display: none;
-  }
-
   body {
     background-image: none;
     background-color: var(--cream);
@@ -3226,11 +3201,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
   .hero__word--groom-main {
     top: 22px;
     right: 1%;
-  }
-
-  .hero__word--bride-near,
-  .hero__word--groom-near {
-    display: none;
   }
 
   .hero__arc {
@@ -3969,17 +3939,17 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 }
 
-/* ---------- Цвета текста: бордо, какао, шалфей и золото ---------- */
-/* Бордо остаётся главным, но заголовки, подписи и акценты используют и
-   остальные оттенки палитры: коричневый, тёмный шалфей и золото сургуча.
-   Для мелкого текста взяты более тёмные варианты — они читаются на бумаге. */
+/* ---------- Цвета текста: бордо, какао и золото ---------- */
+/* Заголовки — одного цвета: бордо на кремовой бумаге и кремовые на
+   тёмных бордовых блоках. Остальной текст использует тёплые оттенки
+   палитры: какао, золото сургуча и беж; зелёного в тексте нет. */
 .section-kicker {
-  color: var(--olive);
+  color: var(--ochre);
 }
 
 .section-kicker--light,
 .section-head--light .section-kicker {
-  color: var(--sage);
+  color: var(--beige);
 }
 
 /* Шапка */
@@ -3988,16 +3958,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .masthead__date span {
-  color: var(--olive);
+  color: var(--body);
 }
 
 /* Первый экран */
-.hero__title span {
-  color: var(--brown);
-}
-
 .hero__portrait .hero__word {
-  color: var(--olive);
+  color: var(--brown);
 }
 
 .hero__arc--groom {
@@ -4022,16 +3988,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
   color: var(--brown);
 }
 
-.invite__signature {
-  color: var(--olive);
-}
-
 .calendar__year {
   color: var(--ochre);
 }
 
 .calendar__place {
-  color: var(--olive);
+  color: var(--brown);
 }
 
 .calendar__count {
@@ -4039,8 +4001,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 /* Программа дня */
-.schedule .section-title {
-  color: var(--olive);
+.timeline__content h3 {
+  color: var(--burgundy);
 }
 
 .schedule__date {
@@ -4051,46 +4013,24 @@ html.envelope-open .envelope.is-leaving ~ .page {
   color: var(--ochre);
 }
 
-/* Наши фотографии */
-.snapshots__names span,
-.snapshots__names b {
-  color: var(--sage);
-}
-
 /* Детали */
 .dresscode__note {
   color: var(--ochre) !important;
 }
 
-.paper-note h2 {
-  color: var(--ochre);
-}
-
-.details__quote {
-  color: var(--olive);
-}
-
-.details__quote svg {
-  color: var(--burgundy);
-}
-
 /* Анкета */
-.rsvp .section-title span {
-  color: var(--beige);
-}
-
 .rsvp__lead strong {
   color: var(--beige);
 }
 
 .field > label,
 .field > legend {
-  color: var(--olive);
+  color: var(--ochre);
 }
 
 /* Финал и подвал */
 .finale__label {
-  color: var(--sage);
+  color: var(--beige);
 }
 
 .finale__value {
@@ -4103,10 +4043,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .footer__heart {
   color: var(--ochre);
-}
-
-.footer__script {
-  color: var(--brown);
 }
 
 /* ---------- Жирные заголовки, обычный текст ---------- */
