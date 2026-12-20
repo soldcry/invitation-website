@@ -34,6 +34,9 @@
   --beige: #d8c6ae;
   --sage: #aeb7a1;
   --brown: #8a6a4f;
+  /* Тёмные оттенки из той же палитры для текста: шалфей конверта и золото сургуча. */
+  --olive: #4f6846;
+  --ochre: #8a6330;
   --line: rgba(83, 42, 35, 0.18);
   --line-strong: rgba(83, 42, 35, 0.33);
   --cream-line: rgba(245, 237, 223, 0.22);
@@ -3964,6 +3967,146 @@ html.envelope-open .envelope.is-leaving ~ .page {
     font-size: 11px;
     letter-spacing: 0.05em;
   }
+}
+
+/* ---------- Цвета текста: бордо, какао, шалфей и золото ---------- */
+/* Бордо остаётся главным, но заголовки, подписи и акценты используют и
+   остальные оттенки палитры: коричневый, тёмный шалфей и золото сургуча.
+   Для мелкого текста взяты более тёмные варианты — они читаются на бумаге. */
+.section-kicker {
+  color: var(--olive);
+}
+
+.section-kicker--light,
+.section-head--light .section-kicker {
+  color: var(--sage);
+}
+
+/* Шапка */
+.masthead__mark span {
+  color: var(--ochre);
+}
+
+.masthead__date span {
+  color: var(--olive);
+}
+
+/* Первый экран */
+.hero__title span {
+  color: var(--brown);
+}
+
+.hero__portrait .hero__word {
+  color: var(--olive);
+}
+
+.hero__arc--groom {
+  color: var(--ochre);
+}
+
+.hero__listen-word {
+  color: var(--ochre);
+}
+
+.hero__meta {
+  color: var(--body);
+}
+
+.hero__meta span {
+  color: var(--ochre);
+  opacity: 1;
+}
+
+/* Приглашение и календарь */
+.invite__hello {
+  color: var(--brown);
+}
+
+.invite__signature {
+  color: var(--olive);
+}
+
+.calendar__year {
+  color: var(--ochre);
+}
+
+.calendar__place {
+  color: var(--olive);
+}
+
+.calendar__count {
+  color: var(--ochre);
+}
+
+/* Программа дня */
+.schedule .section-title {
+  color: var(--olive);
+}
+
+.schedule__date {
+  color: var(--brown);
+}
+
+.timeline__item--right .timeline__time {
+  color: var(--ochre);
+}
+
+/* Наши фотографии */
+.snapshots__names span,
+.snapshots__names b {
+  color: var(--sage);
+}
+
+/* Детали */
+.dresscode__note {
+  color: var(--ochre) !important;
+}
+
+.paper-note h2 {
+  color: var(--ochre);
+}
+
+.details__quote {
+  color: var(--olive);
+}
+
+.details__quote svg {
+  color: var(--burgundy);
+}
+
+/* Анкета */
+.rsvp .section-title span {
+  color: var(--beige);
+}
+
+.rsvp__lead strong {
+  color: var(--beige);
+}
+
+.field > label,
+.field > legend {
+  color: var(--olive);
+}
+
+/* Финал и подвал */
+.finale__label {
+  color: var(--sage);
+}
+
+.finale__value {
+  color: var(--beige);
+}
+
+.finale__note {
+  color: var(--beige);
+}
+
+.footer__heart {
+  color: var(--ochre);
+}
+
+.footer__script {
+  color: var(--brown);
 }
 
 /* ---------- Жирные заголовки, обычный текст ---------- */
