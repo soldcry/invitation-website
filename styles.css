@@ -2040,7 +2040,6 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink);
 }
 
@@ -3731,7 +3730,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .timeline__content h3 {
   font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
 }
 
 .snapshots__caption {
@@ -3892,7 +3891,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
   .timeline__content h3 {
     font-size: 13px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.01em;
   }
 
   .timeline__content p {
