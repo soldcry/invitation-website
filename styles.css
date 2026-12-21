@@ -23,31 +23,42 @@
 }
 
 :root {
-  --cream: #f5eddf;
-  --cream-light: #fbf6ec;
-  --cream-deep: #ebdfcd;
-  --burgundy: #861822;
-  --burgundy-deep: #5e0c15;
-  --ink: #321e1a;
-  --body: #6d574f;
-  --muted: #937d70;
-  --beige: #d8c6ae;
-  --sage: #aeb7a1;
-  --brown: #8a6a4f;
-  /* Тёплое золото сургуча — для текстовых акцентов на кремовой бумаге. */
-  --ochre: #8a6330;
-  --line: rgba(83, 42, 35, 0.18);
-  --line-strong: rgba(83, 42, 35, 0.33);
-  --cream-line: rgba(245, 237, 223, 0.22);
-  --cream-muted: rgba(245, 237, 223, 0.72);
+  /* Палитра с фото: эспрессо, бордо, рубин, олива, шалфей, крем. */
+  --espresso: #2e1a0e;
+  --burgundy: #461312;
+  --ruby: #6c0b25;
+  --olive: #64652a;
+  --sage: #b5ad80;
+  --cream: #faf7e7;
+
+  /* Производные тона той же палитры: бумага светлее и темнее,
+     эспрессо и бордо — в тенях, рубин и шалфей — в бликах. */
+  --cream-light: #fffdf5;
+  --cream-deep: #f1ecd7;
+  --espresso-deep: #1b0f08;
+  --burgundy-light: #5c1622;
+  --ruby-light: #8f2a40;
+  --sage-light: #d6d0ad;
+
+  /* Роли в тексте: эспрессо для основного, разбавленный эспрессо для подписей. */
+  --ink: var(--espresso);
+  --body: #573b27;
+  --muted: #7a5c42;
+  --beige: var(--sage);
+
+  /* Линии и полупрозрачный крем — на основе эспрессо и крема. */
+  --line: rgba(46, 26, 14, 0.18);
+  --line-strong: rgba(46, 26, 14, 0.34);
+  --cream-line: rgba(250, 247, 231, 0.24);
+  --cream-muted: rgba(250, 247, 231, 0.74);
   /* Один шрифт, как на референсе «Honey»: Lobster везде. */
   --font-display: "Lobster", "Segoe Script", "Brush Script MT", cursive;
   --font-script: var(--font-display);
   --font-party: var(--font-display);
   --font-serif: var(--font-display);
   --font-sans: var(--font-display);
-  /* Единый акцент первого экрана — бордовый, как у остального сайта */
-  --party-accent: var(--burgundy);
+  /* Единый акцент первого экрана — рубиновый, как у остального сайта */
+  --party-accent: var(--ruby);
   --max: 980px;
   --pad: clamp(22px, 5.2vw, 62px);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -72,9 +83,9 @@ body {
   font-family: var(--font-sans);
   font-synthesis: none;
   color: var(--ink);
-  background-color: #1c1413;
+  background-color: var(--espresso-deep);
   background-image:
-    radial-gradient(ellipse 90% 55% at 50% 0%, #551820 0%, #2a1b18 48%, #1b1312 100%);
+    radial-gradient(ellipse 90% 55% at 50% 0%, var(--burgundy-light) 0%, var(--espresso) 48%, var(--espresso-deep) 100%);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -142,11 +153,11 @@ ol {
 
 ::selection {
   color: var(--cream);
-  background: var(--burgundy);
+  background: var(--ruby);
 }
 
 :focus-visible {
-  outline: 2px solid var(--burgundy);
+  outline: 2px solid var(--ruby);
   outline-offset: 3px;
 }
 
@@ -180,7 +191,7 @@ ol {
   z-index: 200;
   padding: 11px 16px;
   color: var(--cream);
-  background: var(--burgundy);
+  background: var(--ruby);
   font-size: 12px;
   transform: translateY(-160%);
   transition: transform 0.2s ease;
@@ -209,7 +220,7 @@ body:has(> .envelope:not([hidden])) {
   overscroll-behavior: contain;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 76% 60% at 50% 42%, #6d2532 0%, #43211d 56%, #1b1312 100%);
+    radial-gradient(ellipse 76% 60% at 50% 42%, var(--burgundy-light) 0%, var(--espresso) 56%, var(--espresso-deep) 100%);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -229,7 +240,7 @@ body:has(> .envelope:not([hidden])) {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(ellipse 70% 58% at 50% 40%, transparent 34%, rgba(9, 5, 5, 0.55) 100%);
+  background: radial-gradient(ellipse 70% 58% at 50% 40%, transparent 34%, rgba(27, 15, 8, 0.55) 100%);
   pointer-events: none;
 }
 
@@ -282,10 +293,10 @@ body:has(> .envelope:not([hidden])) {
   inset: 0;
   z-index: 0;
   border-radius: 6px;
-  background: linear-gradient(150deg, #fdf9f0 0%, #f5ead8 55%, #e9dac0 100%);
+  background: linear-gradient(150deg, var(--cream-light) 0%, var(--cream) 55%, var(--cream-deep) 100%);
   box-shadow:
-    0 38px 70px -26px rgba(0, 0, 0, 0.75),
-    0 16px 30px -14px rgba(0, 0, 0, 0.45);
+    0 38px 70px -26px rgba(27, 15, 8, 0.72),
+    0 16px 30px -14px rgba(27, 15, 8, 0.42);
 }
 
 /* Приглашение внутри конверта: кремовая карточка с монограммой */
@@ -306,10 +317,10 @@ body:has(> .envelope:not([hidden])) {
   text-align: center;
   border-radius: 3px;
   background:
-    radial-gradient(ellipse 120% 82% at 50% 0%, #fffdf7 0%, #fbf4e6 58%, #f3e7d3 100%);
+    radial-gradient(ellipse 120% 82% at 50% 0%, var(--cream-light) 0%, var(--cream) 58%, var(--cream-deep) 100%);
   box-shadow:
-    0 18px 34px -22px rgba(58, 29, 14, 0.6),
-    inset 0 0 0 1px rgba(126, 86, 52, 0.22);
+    0 18px 34px -22px rgba(46, 26, 14, 0.6),
+    inset 0 0 0 1px rgba(100, 101, 42, 0.32);
   transform: translateY(0);
   will-change: transform;
 }
@@ -318,7 +329,7 @@ body:has(> .envelope:not([hidden])) {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(126, 86, 52, 0.18);
+  border: 1px solid rgba(100, 101, 42, 0.26);
   pointer-events: none;
 }
 
@@ -346,7 +357,7 @@ body:has(> .envelope:not([hidden])) {
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.26em;
-  color: #9a7b5f;
+  color: var(--olive);
 }
 
 .envelope__invitation-monogram {
@@ -355,7 +366,7 @@ body:has(> .envelope:not([hidden])) {
   font-size: clamp(24px, 6.6vw, 42px);
   font-weight: 400;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .envelope__invitation-names {
@@ -373,7 +384,7 @@ body:has(> .envelope:not([hidden])) {
   font-size: clamp(7px, 1.9vw, 10px);
   font-weight: 400;
   letter-spacing: 0.2em;
-  color: #6d574f;
+  color: var(--body);
 }
 
 /* Передняя стенка с тиснёным ботаническим узором */
@@ -385,10 +396,10 @@ body:has(> .envelope:not([hidden])) {
   overflow: hidden;
   border-radius: 6px;
   background:
-    linear-gradient(148deg, #fdf8ee 0%, #f6ecda 46%, #eadcc4 100%);
+    linear-gradient(148deg, var(--cream-light) 0%, var(--cream) 46%, var(--cream-deep) 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(126, 86, 52, 0.22),
-    inset 0 14px 22px -16px rgba(72, 38, 20, 0.55);
+    inset 0 0 0 1px rgba(100, 101, 42, 0.32),
+    inset 0 14px 22px -16px rgba(46, 26, 14, 0.5);
 }
 
 .envelope__front::before {
@@ -422,7 +433,7 @@ body:has(> .envelope:not([hidden])) {
   font-size: clamp(20px, 5vw, 32px);
   font-weight: 400;
   line-height: 1;
-  color: rgba(134, 24, 34, 0.2);
+  color: rgba(108, 11, 37, 0.22);
   transform: translateX(-50%);
 }
 
@@ -449,9 +460,9 @@ body:has(> .envelope:not([hidden])) {
 }
 
 .envelope__flap-face {
-  background: linear-gradient(160deg, #fefaf1 0%, #f7eedf 52%, #eadbc2 100%);
-  box-shadow: inset 0 -1px 0 rgba(126, 86, 52, 0.25);
-  filter: drop-shadow(0 3px 4px rgba(88, 52, 28, 0.14));
+  background: linear-gradient(160deg, var(--cream-light) 0%, var(--cream) 52%, var(--cream-deep) 100%);
+  box-shadow: inset 0 -1px 0 rgba(100, 101, 42, 0.3);
+  filter: drop-shadow(0 3px 4px rgba(46, 26, 14, 0.16));
 }
 
 .envelope__flap-line {
@@ -459,7 +470,7 @@ body:has(> .envelope:not([hidden])) {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: rgba(122, 78, 44, 0.28);
+  color: rgba(100, 101, 42, 0.38);
   pointer-events: none;
 }
 
@@ -474,7 +485,7 @@ body:has(> .envelope:not([hidden])) {
 
 .envelope__flap-lining {
   background:
-    radial-gradient(ellipse 88% 72% at 50% 24%, #c8cfba 0%, #aeb7a1 52%, #8d997f 100%);
+    radial-gradient(ellipse 88% 72% at 50% 24%, var(--sage-light) 0%, var(--sage) 52%, var(--olive) 100%);
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
   transform: rotateX(180deg);
 }
@@ -489,7 +500,7 @@ body:has(> .envelope:not([hidden])) {
   font-size: clamp(16px, 4.4vw, 26px);
   font-weight: 400;
   line-height: 1;
-  color: rgba(251, 246, 236, 0.52);
+  color: rgba(250, 247, 231, 0.62);
   transform: translateX(-50%);
 }
 
@@ -517,7 +528,7 @@ body:has(> .envelope:not([hidden])) {
   }
 }
 
-/* Золотая сургучная печать с розой, расколотая зигзагом */
+/* Рубиновая сургучная печать с кремовой розой, расколотая зигзагом */
 
 .envelope__seal {
   position: absolute;
@@ -527,7 +538,7 @@ body:has(> .envelope:not([hidden])) {
   width: clamp(52px, 19%, 82px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 8px 12px rgba(35, 18, 8, 0.45));
+  filter: drop-shadow(0 8px 12px rgba(27, 15, 8, 0.45));
   pointer-events: none;
 }
 
@@ -551,19 +562,19 @@ body:has(> .envelope:not([hidden])) {
   place-items: center;
   border-radius: 47% 53% 51% 49% / 52% 46% 54% 48%;
   background:
-    radial-gradient(circle at 34% 26%, #f6e3b6 0%, #e2c389 26%, #c69c5b 54%, #a67c40 80%, #8a6330 100%);
+    radial-gradient(circle at 34% 26%, var(--ruby-light) 0%, var(--ruby) 38%, var(--burgundy) 78%, var(--espresso-deep) 100%);
   box-shadow:
-    inset 0 0 0 2px rgba(255, 244, 214, 0.28),
-    inset 0 3px 7px rgba(255, 246, 220, 0.35),
-    inset 0 -4px 9px rgba(78, 48, 16, 0.4);
-  color: #76251f;
+    inset 0 0 0 2px rgba(250, 247, 231, 0.24),
+    inset 0 3px 7px rgba(250, 247, 231, 0.28),
+    inset 0 -4px 9px rgba(27, 15, 8, 0.45);
+  color: var(--cream);
 }
 
 .envelope__seal-disc::before {
   content: "";
   position: absolute;
   inset: 13%;
-  border: 1px solid rgba(122, 60, 30, 0.38);
+  border: 1px solid rgba(250, 247, 231, 0.38);
   border-radius: 50%;
 }
 
@@ -635,7 +646,7 @@ body:has(> .envelope:not([hidden])) {
 }
 
 .envelope:has(.envelope__open:focus-visible) .envelope__card {
-  outline: 2px dashed rgba(245, 237, 223, 0.55);
+  outline: 2px dashed rgba(250, 247, 231, 0.55);
   outline-offset: 16px;
 }
 
@@ -660,8 +671,8 @@ body:has(> .envelope:not([hidden])) {
   line-height: 1.5;
   letter-spacing: 0.2em;
   white-space: nowrap;
-  color: rgba(245, 237, 223, 0.62);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  color: rgba(250, 247, 231, 0.68);
+  text-shadow: 0 2px 10px rgba(27, 15, 8, 0.4);
   transform: translateX(-50%);
   opacity: 0;
   pointer-events: none;
@@ -817,7 +828,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.005em;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .section-head {
@@ -834,7 +845,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.005em;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .section-title--light,
@@ -847,7 +858,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   width: 150px;
   height: 12px;
   margin: 11px auto 0;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .section-squiggle--light,
@@ -881,7 +892,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: 27px;
   font-weight: 400;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
   transform: rotate(-4deg);
 }
 
@@ -911,12 +922,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0.15em;
-  color: var(--burgundy);
+  color: var(--ruby);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .masthead__link:hover {
-  color: var(--burgundy-deep);
+  color: var(--burgundy);
 }
 
 /* ---------- Первый экран ---------- */
@@ -971,7 +982,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .hero__photo {
   width: 100%;
-  filter: drop-shadow(0 17px 27px rgba(69, 26, 24, 0.12));
+  filter: drop-shadow(0 17px 27px rgba(46, 26, 14, 0.14));
 }
 
 .hero__word {
@@ -1257,8 +1268,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--burgundy);
-  filter: drop-shadow(0 7px 11px rgba(69, 15, 20, 0.2));
+  color: var(--ruby);
+  filter: drop-shadow(0 7px 11px rgba(27, 15, 8, 0.2));
 }
 
 .song-heart__icon {
@@ -1287,7 +1298,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .song-heart:focus-visible {
-  outline: 2px solid var(--burgundy);
+  outline: 2px solid var(--ruby);
   outline-offset: 4px;
   border-radius: 50%;
 }
@@ -1340,9 +1351,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
   margin-top: clamp(20px, 3.2vw, 32px);
   padding: 7px 35px 12px;
   color: var(--cream);
-  background: var(--burgundy);
+  background: var(--ruby);
   clip-path: polygon(0 12%, 5% 2%, 96% 0, 100% 10%, 98% 82%, 100% 100%, 3% 96%, 0 100%, 2% 47%);
-  filter: drop-shadow(0 6px 10px rgba(69, 15, 20, 0.16));
+  filter: drop-shadow(0 6px 10px rgba(46, 26, 14, 0.18));
   font-family: var(--font-script);
   font-style: normal;
   font-size: clamp(30px, 4vw, 44px);
@@ -1366,14 +1377,14 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .hero__meta span {
-  color: var(--burgundy);
+  color: var(--ruby);
   opacity: 0.65;
 }
 
 .hero__heart {
   position: absolute;
   z-index: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
   opacity: 0.8;
 }
 
@@ -1388,7 +1399,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 14%;
   right: 10%;
   width: 13px;
-  color: var(--brown);
+  color: var(--olive);
   transform: rotate(20deg);
   opacity: 0.55;
 }
@@ -1417,7 +1428,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   z-index: 0;
   width: 15px;
   height: 14px;
-  color: var(--brown);
+  color: var(--olive);
   transform: rotate(12deg);
   opacity: 0.65;
 }
@@ -1440,7 +1451,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   width: 22px;
   height: auto;
   aspect-ratio: 48 / 44;
-  color: var(--burgundy);
+  color: var(--ruby);
   opacity: 0.55;
   transform: rotate(14deg);
 }
@@ -1459,7 +1470,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   width: 116px;
   height: 11px;
   margin: 7px auto 20px;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .invite__hello {
@@ -1469,7 +1480,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(27px, 3.3vw, 33px);
   font-weight: 400;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .invite__lead {
@@ -1493,7 +1504,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(28px, 3.3vw, 33px);
   font-weight: 400;
   line-height: 1.05;
-  color: var(--burgundy);
+  color: var(--ruby);
   transform: rotate(-2deg);
   transform-origin: left center;
 }
@@ -1520,7 +1531,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(42px, 5.4vw, 58px);
   font-weight: 400;
   line-height: 0.9;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .calendar__year {
@@ -1573,7 +1584,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .calendar__day--marked {
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .calendar__heart {
@@ -1583,7 +1594,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   z-index: 0;
   width: 96%;
   height: 94%;
-  color: var(--burgundy);
+  color: var(--ruby);
   transform: rotate(-2deg);
 }
 
@@ -1639,7 +1650,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .calendar__count b {
@@ -1672,7 +1683,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .button--paper {
   border-color: var(--cream);
-  color: var(--burgundy);
+  color: var(--ruby);
   background: var(--cream);
 }
 
@@ -1682,14 +1693,14 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .button--solid {
-  border-color: var(--burgundy);
+  border-color: var(--ruby);
   color: var(--cream);
-  background: var(--burgundy);
+  background: var(--ruby);
 }
 
 .button--solid:hover {
-  border-color: var(--burgundy-deep);
-  background: var(--burgundy-deep);
+  border-color: var(--burgundy);
+  background: var(--burgundy);
 }
 
 .button[disabled] {
@@ -1702,12 +1713,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
   align-items: center;
   gap: 8px;
   padding: 4px 0 5px;
-  border-bottom: 1px solid rgba(134, 24, 34, 0.35);
+  border-bottom: 1px solid rgba(108, 11, 37, 0.38);
   font-size: 10px;
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.14em;
-  color: var(--burgundy);
+  color: var(--ruby);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1718,8 +1729,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .text-button:hover {
-  color: var(--burgundy-deep);
-  border-bottom-color: var(--burgundy-deep);
+  color: var(--burgundy);
+  border-bottom-color: var(--burgundy);
 }
 
 .text-button--center {
@@ -1735,6 +1746,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   background: var(--burgundy);
 }
 
+/* Тёмные главы — цвета бордо с фото */
 .section--dark::before {
   content: "";
   position: absolute;
@@ -1742,8 +1754,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 235, 219, 0.07), transparent 70%),
-    linear-gradient(180deg, rgba(87, 10, 18, 0.16), transparent 28%, rgba(87, 10, 18, 0.2));
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(250, 247, 231, 0.07), transparent 70%),
+    linear-gradient(180deg, rgba(27, 15, 8, 0.2), transparent 28%, rgba(27, 15, 8, 0.24));
 }
 
 .tear {
@@ -1769,8 +1781,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .photo-frame {
   position: relative;
   padding: clamp(9px, 1.3vw, 14px);
-  background: #fffaf0;
-  box-shadow: 0 17px 37px rgba(51, 13, 13, 0.28);
+  background: var(--cream-light);
+  box-shadow: 0 17px 37px rgba(27, 15, 8, 0.3);
 }
 
 .photo-frame[data-color-photo] {
@@ -1871,7 +1883,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   width: 43px;
   color: var(--cream);
   transform: rotate(13deg);
-  filter: drop-shadow(0 4px 4px rgba(55, 12, 14, 0.2));
+  filter: drop-shadow(0 4px 4px rgba(27, 15, 8, 0.22));
 }
 
 .venue__actions {
@@ -1954,7 +1966,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   width: 100%;
   height: 100%;
   overflow: visible;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .timeline__path {
@@ -1968,10 +1980,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   z-index: 3;
   width: clamp(33px, 4vw, 39px);
   aspect-ratio: 48 / 44;
-  color: var(--burgundy);
+  color: var(--ruby);
   opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 3px 4px rgba(134, 24, 34, 0.16));
+  filter: drop-shadow(0 3px 4px rgba(108, 11, 37, 0.18));
   transform: translate(-50%, -50%);
   transition: opacity 0.3s ease;
   will-change: transform;
@@ -2028,7 +2040,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(39px, 4.9vw, 52px);
   font-weight: 400;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
   white-space: nowrap;
 }
 
@@ -2076,7 +2088,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .schedule__heart {
   width: 25px;
-  color: var(--burgundy);
+  color: var(--ruby);
   transform: rotate(-8deg);
   opacity: 0.72;
 }
@@ -2268,7 +2280,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(36px, 4.8vw, 48px);
   font-weight: 400;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
   text-align: center;
 }
 
@@ -2306,9 +2318,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .paper-note {
   position: relative;
   padding: clamp(28px, 3.5vw, 35px) clamp(22px, 3vw, 30px) clamp(23px, 3vw, 29px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 252, 245, 0.4);
-  box-shadow: 0 12px 26px rgba(79, 43, 31, 0.065);
+  border: 1px solid rgba(250, 247, 231, 0.55);
+  background: rgba(255, 253, 245, 0.56);
+  box-shadow: 0 12px 26px rgba(46, 26, 14, 0.07);
   transform: rotate(-0.65deg);
 }
 
@@ -2323,9 +2335,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
   left: 50%;
   width: 78px;
   height: 21px;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-  border-right: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(200, 178, 143, 0.36);
+  border-left: 1px solid rgba(250, 247, 231, 0.35);
+  border-right: 1px solid rgba(250, 247, 231, 0.35);
+  background: rgba(181, 173, 128, 0.42);
   clip-path: polygon(2% 4%, 98% 0, 100% 96%, 0 100%);
   transform: translateX(-50%) rotate(-2deg);
 }
@@ -2336,7 +2348,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   right: 20px;
   width: 27px;
   height: 27px;
-  color: rgba(134, 24, 34, 0.3);
+  color: rgba(108, 11, 37, 0.34);
 }
 
 .paper-note h2 {
@@ -2346,7 +2358,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(30px, 3.6vw, 35px);
   font-weight: 400;
   line-height: 1.02;
-  color: var(--burgundy);
+  color: var(--ruby);
   text-align: center;
 }
 
@@ -2371,7 +2383,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 1.1;
   text-align: center;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .details__quote svg {
@@ -2422,7 +2434,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   margin-top: 25px;
   font-size: 15.5px;
   line-height: 1.65;
-  color: rgba(245, 237, 223, 0.86);
+  color: rgba(250, 247, 231, 0.86);
 }
 
 .rsvp__lead strong {
@@ -2482,7 +2494,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   color: var(--ink);
   text-align: left;
   background: var(--cream-light);
-  box-shadow: 0 20px 43px rgba(44, 10, 12, 0.27);
+  box-shadow: 0 20px 43px rgba(27, 15, 8, 0.3);
 }
 
 .form__tag {
@@ -2494,7 +2506,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: 28px;
   font-weight: 400;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .field {
@@ -2540,14 +2552,14 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .field > input::placeholder,
 .field > textarea::placeholder {
   font-style: italic;
-  color: rgba(80, 59, 51, 0.42);
+  color: rgba(46, 26, 14, 0.42);
   opacity: 1;
 }
 
 .field > input:focus,
 .field > textarea:focus {
-  border-bottom-color: var(--burgundy);
-  box-shadow: 0 1px 0 var(--burgundy);
+  border-bottom-color: var(--ruby);
+  box-shadow: 0 1px 0 var(--ruby);
 }
 
 .choices {
@@ -2562,8 +2574,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   gap: 11px;
   min-height: 44px;
   padding: 10px 13px;
-  border: 1px solid rgba(83, 42, 35, 0.26);
-  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(46, 26, 14, 0.28);
+  background: rgba(181, 173, 128, 0.14);
   font-size: 14px;
   line-height: 1.45;
   color: var(--ink);
@@ -2573,7 +2585,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 @media (hover: hover) {
   .choice:hover {
-    border-color: rgba(134, 24, 34, 0.44);
+    border-color: rgba(108, 11, 37, 0.46);
   }
 }
 
@@ -2590,7 +2602,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   flex: 0 0 auto;
   width: 16px;
   height: 16px;
-  border: 1.5px solid rgba(83, 42, 35, 0.62);
+  border: 1.5px solid rgba(46, 26, 14, 0.58);
   border-radius: 50%;
   background: var(--cream-light);
   transition: border-color 0.2s ease;
@@ -2601,21 +2613,21 @@ html.envelope-open .envelope.is-leaving ~ .page {
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: var(--burgundy);
+  background: var(--ruby);
   transform: scale(0);
   transition: transform 0.18s ease;
 }
 
 .choice:has(input:checked) {
-  border-color: rgba(134, 24, 34, 0.58);
-  background: rgba(134, 24, 34, 0.07);
-  box-shadow: inset 3px 0 0 var(--burgundy);
+  border-color: rgba(108, 11, 37, 0.6);
+  background: rgba(108, 11, 37, 0.08);
+  box-shadow: inset 3px 0 0 var(--ruby);
   color: var(--ink);
   font-weight: 400;
 }
 
 .choice input:checked + .choice__dot {
-  border-color: var(--burgundy);
+  border-color: var(--ruby);
 }
 
 .choice input:checked + .choice__dot::after {
@@ -2623,7 +2635,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .choice:has(input:focus-visible) {
-  outline: 2px solid var(--burgundy);
+  outline: 2px solid var(--ruby);
   outline-offset: 2px;
 }
 
@@ -2638,7 +2650,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   margin-top: 10px;
   font-size: 12.5px;
   line-height: 1.55;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .form-status:empty {
@@ -2646,11 +2658,11 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .form-status.is-error {
-  color: #8b1a26;
+  color: var(--burgundy);
 }
 
 .form-status.is-success {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 .rsvp__privacy {
@@ -2670,7 +2682,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   overflow: hidden;
   padding: clamp(82px, 11vw, 132px) var(--pad) clamp(86px, 11vw, 136px);
   color: var(--cream);
-  background: #351214;
+  background: var(--espresso);
   text-align: center;
 }
 
@@ -2695,8 +2707,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 62% 52% at 50% 44%, rgba(56, 11, 16, 0.1), rgba(35, 8, 11, 0.56) 78%),
-    linear-gradient(180deg, rgba(53, 17, 19, 0.5), rgba(30, 8, 10, 0.48));
+    radial-gradient(ellipse 62% 52% at 50% 44%, rgba(46, 26, 14, 0.1), rgba(27, 15, 8, 0.6) 78%),
+    linear-gradient(180deg, rgba(70, 19, 18, 0.55), rgba(27, 15, 8, 0.55));
   pointer-events: none;
 }
 
@@ -2723,7 +2735,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   line-height: 1;
   color: var(--cream);
   text-wrap: balance;
-  text-shadow: 0 3px 26px rgba(31, 5, 8, 0.22);
+  text-shadow: 0 3px 26px rgba(27, 15, 8, 0.24);
 }
 
 .finale__label {
@@ -2758,7 +2770,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   line-height: 1;
   letter-spacing: 0.01em;
   color: var(--cream);
-  text-shadow: 0 2px 15px rgba(31, 5, 8, 0.2);
+  text-shadow: 0 2px 15px rgba(27, 15, 8, 0.22);
 }
 
 .finale__caption {
@@ -2777,7 +2789,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.16em;
-  color: rgba(245, 237, 223, 0.76);
+  color: rgba(250, 247, 231, 0.78);
 }
 
 .finale__note {
@@ -2799,7 +2811,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .footer__heart {
   width: 25px;
   margin: 0 auto 11px;
-  color: var(--burgundy);
+  color: var(--ruby);
   opacity: 0.7;
   transform: rotate(8deg);
 }
@@ -2810,7 +2822,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(42px, 6vw, 64px);
   font-weight: 400;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .footer__date {
@@ -2855,7 +2867,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .footer__bottom .text-button {
@@ -2872,8 +2884,8 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .footer__bottom a:hover {
-  color: var(--burgundy);
-  border-bottom-color: var(--burgundy);
+  color: var(--ruby);
+  border-bottom-color: var(--ruby);
 }
 
 /* ---------- Быстрый переход к анкете ---------- */
@@ -2887,10 +2899,10 @@ html.envelope-open .envelope.is-leaving ~ .page {
   align-items: center;
   gap: 8px;
   padding: 11px 17px 10px;
-  border: 1px solid rgba(245, 237, 223, 0.22);
+  border: 1px solid rgba(250, 247, 231, 0.24);
   color: var(--cream);
-  background: var(--burgundy);
-  box-shadow: 0 8px 24px rgba(24, 6, 8, 0.28);
+  background: var(--ruby);
+  box-shadow: 0 8px 24px rgba(27, 15, 8, 0.32);
   font-size: 10px;
   font-weight: 400;
   line-height: 1.5;
@@ -2914,7 +2926,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .quick-rsvp:hover {
-  background: var(--burgundy-deep);
+  background: var(--burgundy);
 }
 
 /* ---------- Появление блоков ---------- */
@@ -3673,7 +3685,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 @media (min-width: 900px) {
   .page {
     margin: 34px auto 44px;
-    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.46);
+    box-shadow: 0 34px 90px rgba(27, 15, 8, 0.5);
   }
 }
 
@@ -3939,39 +3951,39 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 }
 
-/* ---------- Цвета текста: бордо, какао и золото ---------- */
-/* Заголовки — одного цвета: бордо на кремовой бумаге и кремовые на
-   тёмных бордовых блоках. Остальной текст использует тёплые оттенки
-   палитры: какао, золото сургуча и беж; зелёного в тексте нет. */
+/* ---------- Цвета текста: палитра с фото ---------- */
+/* Заголовки — одного цвета: рубиновые на кремовой бумаге и кремовые на
+   тёмных бордовых блоках. Подписи и небольшие акценты — оливковые на
+   светлом и шалфейные на тёмном; основной текст — эспрессо. */
 .section-kicker {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 .section-kicker--light,
 .section-head--light .section-kicker {
-  color: var(--beige);
+  color: var(--sage);
 }
 
 /* Шапка */
 .masthead__mark span {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 .masthead__date span {
-  color: var(--body);
+  color: var(--olive);
 }
 
 /* Первый экран */
 .hero__portrait .hero__word {
-  color: var(--brown);
+  color: var(--olive);
 }
 
 .hero__arc--groom {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 .hero__listen-word {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 .hero__meta {
@@ -3979,70 +3991,74 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .hero__meta span {
-  color: var(--ochre);
+  color: var(--olive);
   opacity: 1;
 }
 
 /* Приглашение и календарь */
 .invite__hello {
-  color: var(--brown);
+  color: var(--olive);
 }
 
 .calendar__year {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 .calendar__place {
-  color: var(--brown);
+  color: var(--olive);
 }
 
 .calendar__count {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 /* Программа дня */
 .timeline__content h3 {
-  color: var(--burgundy);
+  color: var(--ruby);
 }
 
 .schedule__date {
-  color: var(--brown);
+  color: var(--olive);
 }
 
 .timeline__item--right .timeline__time {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 /* Детали */
 .dresscode__note {
-  color: var(--ochre) !important;
+  color: var(--olive) !important;
 }
 
 /* Анкета */
 .rsvp__lead strong {
-  color: var(--beige);
+  color: var(--sage);
 }
 
 .field > label,
 .field > legend {
-  color: var(--ochre);
+  color: var(--olive);
 }
 
 /* Финал и подвал */
 .finale__label {
-  color: var(--beige);
+  color: var(--sage);
 }
 
 .finale__value {
-  color: var(--beige);
+  color: var(--sage);
 }
 
 .finale__note {
-  color: var(--beige);
+  color: var(--sage);
 }
 
 .footer__heart {
-  color: var(--ochre);
+  color: var(--olive);
+}
+
+.footer__script {
+  color: var(--olive);
 }
 
 /* ---------- Жирные заголовки, обычный текст ---------- */
