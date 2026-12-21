@@ -40,17 +40,17 @@
   --ruby-light: #8f2a40;
   --sage-light: #d6d0ad;
 
-  /* Роли в тексте: эспрессо для основного, разбавленный эспрессо для подписей. */
-  --ink: var(--espresso);
-  --body: #573b27;
-  --muted: #7a5c42;
-  --beige: var(--sage);
+  /* Текст одного цвета: рубиновый на кремовой бумаге и кремовый на тёмном. */
+  --ink: var(--ruby);
+  --body: var(--ruby);
+  --muted: var(--ruby);
+  --beige: var(--cream);
 
   /* Линии и полупрозрачный крем — на основе эспрессо и крема. */
   --line: rgba(46, 26, 14, 0.18);
   --line-strong: rgba(46, 26, 14, 0.34);
   --cream-line: rgba(250, 247, 231, 0.24);
-  --cream-muted: rgba(250, 247, 231, 0.74);
+  --cream-muted: var(--cream);
   /* Один шрифт, как на референсе «Honey»: Lobster везде. */
   --font-display: "Lobster", "Segoe Script", "Brush Script MT", cursive;
   --font-script: var(--font-display);
@@ -357,7 +357,7 @@ body:has(> .envelope:not([hidden])) {
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.26em;
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .envelope__invitation-monogram {
@@ -671,7 +671,7 @@ body:has(> .envelope:not([hidden])) {
   line-height: 1.5;
   letter-spacing: 0.2em;
   white-space: nowrap;
-  color: rgba(250, 247, 231, 0.68);
+  color: var(--cream);
   text-shadow: 0 2px 10px rgba(27, 15, 8, 0.4);
   transform: translateX(-50%);
   opacity: 0;
@@ -1399,7 +1399,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   top: 14%;
   right: 10%;
   width: 13px;
-  color: var(--olive);
+  color: var(--ruby);
   transform: rotate(20deg);
   opacity: 0.55;
 }
@@ -1428,7 +1428,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   z-index: 0;
   width: 15px;
   height: 14px;
-  color: var(--olive);
+  color: var(--ruby);
   transform: rotate(12deg);
   opacity: 0.65;
 }
@@ -2434,7 +2434,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   margin-top: 25px;
   font-size: 15.5px;
   line-height: 1.65;
-  color: rgba(250, 247, 231, 0.86);
+  color: var(--cream);
 }
 
 .rsvp__lead strong {
@@ -2552,7 +2552,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .field > input::placeholder,
 .field > textarea::placeholder {
   font-style: italic;
-  color: rgba(46, 26, 14, 0.42);
+  color: rgba(108, 11, 37, 0.52);
   opacity: 1;
 }
 
@@ -2657,12 +2657,9 @@ html.envelope-open .envelope.is-leaving ~ .page {
   display: none;
 }
 
-.form-status.is-error {
-  color: var(--burgundy);
-}
-
+.form-status.is-error,
 .form-status.is-success {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .rsvp__privacy {
@@ -2789,7 +2786,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.16em;
-  color: rgba(250, 247, 231, 0.78);
+  color: var(--cream);
 }
 
 .finale__note {
@@ -3951,39 +3948,38 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 }
 
-/* ---------- Цвета текста: палитра с фото ---------- */
-/* Заголовки — одного цвета: рубиновые на кремовой бумаге и кремовые на
-   тёмных бордовых блоках. Подписи и небольшие акценты — оливковые на
-   светлом и шалфейные на тёмном; основной текст — эспрессо. */
+/* ---------- Текст одного цвета: рубин на светлом, крем на тёмном ---------- */
+/* Весь текст — одного цвета: рубиновый на кремовой бумаге и кремовый
+   на тёмных бордовых и эспрессо-блоках. */
 .section-kicker {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .section-kicker--light,
 .section-head--light .section-kicker {
-  color: var(--sage);
+  color: var(--cream);
 }
 
 /* Шапка */
 .masthead__mark span {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .masthead__date span {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 /* Первый экран */
 .hero__portrait .hero__word {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .hero__arc--groom {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .hero__listen-word {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .hero__meta {
@@ -3991,25 +3987,25 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .hero__meta span {
-  color: var(--olive);
+  color: var(--ruby);
   opacity: 1;
 }
 
 /* Приглашение и календарь */
 .invite__hello {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .calendar__year {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .calendar__place {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .calendar__count {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 /* Программа дня */
@@ -4018,47 +4014,47 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .schedule__date {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .timeline__item--right .timeline__time {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 /* Детали */
 .dresscode__note {
-  color: var(--olive) !important;
+  color: var(--ruby) !important;
 }
 
 /* Анкета */
 .rsvp__lead strong {
-  color: var(--sage);
+  color: var(--cream);
 }
 
 .field > label,
 .field > legend {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 /* Финал и подвал */
 .finale__label {
-  color: var(--sage);
+  color: var(--cream);
 }
 
 .finale__value {
-  color: var(--sage);
+  color: var(--cream);
 }
 
 .finale__note {
-  color: var(--sage);
+  color: var(--cream);
 }
 
 .footer__heart {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 .footer__script {
-  color: var(--olive);
+  color: var(--ruby);
 }
 
 /* ---------- Жирные заголовки, обычный текст ---------- */
