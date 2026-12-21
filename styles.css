@@ -40,17 +40,19 @@
   --ruby-light: #8f2a40;
   --sage-light: #d6d0ad;
 
-  /* Текст одного цвета: рубиновый на кремовой бумаге и кремовый на тёмном. */
+  /* Два уровня текста: заголовки — рубиновые на кремовой бумаге и кремовые
+     на тёмном; основной текст и подписи — светлее: рубиновый блик на
+     светлом фоне и светлый крем на тёмном. */
   --ink: var(--ruby);
-  --body: var(--ruby);
-  --muted: var(--ruby);
+  --body: var(--ruby-light);
+  --muted: var(--ruby-light);
   --beige: var(--cream);
 
   /* Линии и полупрозрачный крем — на основе эспрессо и крема. */
   --line: rgba(46, 26, 14, 0.18);
   --line-strong: rgba(46, 26, 14, 0.34);
   --cream-line: rgba(250, 247, 231, 0.24);
-  --cream-muted: var(--cream);
+  --cream-muted: var(--cream-light);
   /* Один шрифт, как на референсе «Honey»: Lobster везде. */
   --font-display: "Lobster", "Segoe Script", "Brush Script MT", cursive;
   --font-script: var(--font-display);
@@ -82,7 +84,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-synthesis: none;
-  color: var(--ink);
+  color: var(--body);
   background-color: var(--espresso-deep);
   background-image:
     radial-gradient(ellipse 90% 55% at 50% 0%, var(--burgundy-light) 0%, var(--espresso) 48%, var(--espresso-deep) 100%);
@@ -357,7 +359,7 @@ body:has(> .envelope:not([hidden])) {
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.26em;
-  color: var(--ruby);
+  color: var(--body);
 }
 
 .envelope__invitation-monogram {
@@ -906,7 +908,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   line-height: 1.5;
   letter-spacing: 0.17em;
   text-align: center;
-  color: var(--ink);
+  color: var(--body);
 }
 
 .masthead__date span {
@@ -1004,14 +1006,14 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .hero__word--bride-main {
   top: 26px;
   left: 7%;
-  color: var(--party-accent);
+  color: var(--ruby-light);
   transform: rotate(-8deg);
 }
 
 .hero__word--groom-main {
   top: 28px;
   right: 4%;
-  color: var(--party-accent);
+  color: var(--ruby-light);
   transform: rotate(7deg);
 }
 
@@ -1245,7 +1247,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: clamp(21px, 2.6vw, 27px);
   font-weight: 400;
   line-height: 1.2;
-  color: var(--party-accent);
+  color: var(--ruby-light);
   transform: rotate(-2deg);
 }
 
@@ -1485,7 +1487,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 .invite__lead {
   margin-bottom: 14px;
-  color: var(--ink) !important;
+  color: var(--body) !important;
   font-size: 17px !important;
   line-height: 1.65 !important;
 }
@@ -1580,11 +1582,11 @@ html.envelope-open .envelope.is-leaving ~ .page {
   border-right: 1px solid var(--line);
   font-size: clamp(26px, 3.2vw, 32px);
   font-weight: 400;
-  color: var(--ink);
+  color: var(--body);
 }
 
 .calendar__day--marked {
-  color: var(--ruby);
+  color: var(--body);
 }
 
 .calendar__heart {
@@ -2434,12 +2436,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
   margin-top: 25px;
   font-size: 15.5px;
   line-height: 1.65;
-  color: var(--cream);
+  color: var(--cream-light);
 }
 
 .rsvp__lead strong {
   font-weight: 400;
-  color: var(--cream);
+  color: var(--cream-light);
 }
 
 .rsvp__note {
@@ -2540,7 +2542,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
-  color: var(--ink);
+  color: var(--body);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -2552,7 +2554,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 .field > input::placeholder,
 .field > textarea::placeholder {
   font-style: italic;
-  color: rgba(108, 11, 37, 0.52);
+  color: rgba(143, 42, 64, 0.62);
   opacity: 1;
 }
 
@@ -2578,7 +2580,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   background: rgba(181, 173, 128, 0.14);
   font-size: 14px;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--body);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
@@ -2622,7 +2624,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   border-color: rgba(108, 11, 37, 0.6);
   background: rgba(108, 11, 37, 0.08);
   box-shadow: inset 3px 0 0 var(--ruby);
-  color: var(--ink);
+  color: var(--body);
   font-weight: 400;
 }
 
@@ -2786,7 +2788,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.16em;
-  color: var(--cream);
+  color: var(--cream-light);
 }
 
 .finale__note {
@@ -3948,16 +3950,18 @@ html.envelope-open .envelope.is-leaving ~ .page {
   }
 }
 
-/* ---------- Текст одного цвета: рубин на светлом, крем на тёмном ---------- */
-/* Весь текст — одного цвета: рубиновый на кремовой бумаге и кремовый
-   на тёмных бордовых и эспрессо-блоках. */
+/* ---------- Два цвета текста: заголовки и основной текст ---------- */
+/* Заголовки и крупные акценты — рубиновые на кремовой бумаге и кремовые
+   на тёмных бордовых и эспрессо-блоках. Основной текст, подписи, даты
+   календаря, описания в программе, дресс-коде и подарках — на тон светлее:
+   рубиновый блик #8F2A40 на светлом и светлый крем #FFFDF5 на тёмном. */
 .section-kicker {
-  color: var(--ruby);
+  color: var(--body);
 }
 
 .section-kicker--light,
 .section-head--light .section-kicker {
-  color: var(--cream);
+  color: var(--cream-light);
 }
 
 /* Шапка */
@@ -3966,12 +3970,12 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .masthead__date span {
-  color: var(--ruby);
+  color: var(--body);
 }
 
 /* Первый экран */
 .hero__portrait .hero__word {
-  color: var(--ruby);
+  color: var(--ruby-light);
 }
 
 .hero__arc--groom {
@@ -3979,7 +3983,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .hero__listen-word {
-  color: var(--ruby);
+  color: var(--ruby-light);
 }
 
 .hero__meta {
@@ -3987,7 +3991,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .hero__meta span {
-  color: var(--ruby);
+  color: var(--body);
   opacity: 1;
 }
 
@@ -4001,7 +4005,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .calendar__place {
-  color: var(--ruby);
+  color: var(--body);
 }
 
 .calendar__count {
@@ -4014,7 +4018,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .schedule__date {
-  color: var(--ruby);
+  color: var(--body);
 }
 
 .timeline__item--right .timeline__time {
@@ -4023,22 +4027,22 @@ html.envelope-open .envelope.is-leaving ~ .page {
 
 /* Детали */
 .dresscode__note {
-  color: var(--ruby) !important;
+  color: var(--body) !important;
 }
 
 /* Анкета */
 .rsvp__lead strong {
-  color: var(--cream);
+  color: var(--cream-light);
 }
 
 .field > label,
 .field > legend {
-  color: var(--ruby);
+  color: var(--body);
 }
 
 /* Финал и подвал */
 .finale__label {
-  color: var(--cream);
+  color: var(--cream-light);
 }
 
 .finale__value {
@@ -4046,7 +4050,7 @@ html.envelope-open .envelope.is-leaving ~ .page {
 }
 
 .finale__note {
-  color: var(--cream);
+  color: var(--cream-light);
 }
 
 .footer__heart {
